@@ -2,6 +2,7 @@ import os
 from subprocess import run
 import json
 from pathlib import Path
+from CSharpProcessing import ROS2CSharpMessage, ROS2CSharpService
 
 class Processes:
     def __init__(self):
@@ -41,7 +42,9 @@ class Processes:
             'wstring': ''
         }
 
+    
 
+        
 
     def assign_libs_and_count(self):
         for line in self.message_dict:
@@ -97,7 +100,7 @@ class Processes:
 
 
 
-    def parse_message_structure(self, lines, start_idx=0, indent_level=0):
+    def parse_message_structure(self, lines : list[str], start_idx=0, indent_level=0):
         result = {}
         i = start_idx
         
@@ -138,7 +141,7 @@ class Processes:
         return result, i
 
 
-    def parse_service_structure(self, lines):
+    def parse_service_structure(self, lines : list[str]):
         
         if '---' not in lines:
             return {}, {}
@@ -280,7 +283,98 @@ class Processes:
                 json.dump(ros_json, json_file, indent=4)
 
             print(json.dumps(ros_json, indent=4))
+    def convert_to_csharp(self,save_dir):
+        for msg in self.message_dict:
+            if self.message_libs[msg.split("/")[0]]:
+                output = run(["ros2", "interface", "show", msg], 
+                            capture_output=True, text=True, check=True)
+                lines = output.stdout.strip().split("\n")
 
+                newROS2SharpFile = ROS2CSharpMessage()
+                line_data, _ = newROS2SharpFile.parse_message_structure(lines)
+
+                write_directory = Path(save_dir) / msg.split("/")[0] / msg.split("/")[1]
+                write_directory.mkdir(parents=True, exist_ok=True)
+
+                namespace = f"ROS2Messages.{msg.split("/")[0]}.{msg.split("/")[1]}"
+                className = msg.split('/')[2]
+                file_name = write_directory / f"Exportable{className}.cs"
+
+                
+                fileContent = newROS2SharpFile.createMessageFile(line_data, className, msg, namespace)
+
+                with open(file_name, "w") as file:
+                    file.write(fileContent)
+
+
+        for srv in self.service_dict:
+            if not self.service_libs[srv.split("/")[0]]:
+                continue
+
+            output = run(
+                ["ros2", "interface", "show", srv],
+                capture_output=True,
+                text=True,
+                check=True
+            )
+            lines = output.stdout.strip().split("\n")
+
+            newROS2SharpFile = ROS2CSharpService()
+
+            request_data, response_data =  newROS2SharpFile.parse_service_structure(lines)
+
+            write_directory = (
+                Path(save_dir) /
+                srv.split("/")[0] /
+                srv.split("/")[1]
+            )
+            write_directory.mkdir(parents=True, exist_ok=True)
+
+            namespace = f"ROS2Messages.{srv.split("/")[0]}.{srv.split("/")[1]}"
+            className = srv.split('/')[2]
+            file_name = write_directory / f"Exportable{className}.cs"
+
+            fileContent = newROS2SharpFile.createServiceFile(request_data, response_data, className, srv, namespace)
+
+            with open(file_name, "w") as file:
+                file.write(fileContent)
+
+        for act in self.action_dict:
+            if not self.action_libs[act.split("/")[0]]:
+                continue
+
+            output = run(
+                ["ros2", "interface", "show", act],
+                capture_output=True,
+                text=True,
+                check=True
+            )
+
+            lines = output.stdout.strip().split("\n")
+
+            goal_msg, result_msg, feedback_msg = self.parse_action_structure(lines)
+
+            ros_json = {
+                "action": "",
+                "actionType": srv,
+                "goal": goal_msg,
+                "result": result_msg,
+                "feedback": feedback_msg
+            }
+
+            write_directory = (
+                Path(save_dir) /
+                act.split("/")[0] /
+                act.split("/")[1]
+            )
+            write_directory.mkdir(parents=True, exist_ok=True)
+
+            file_name = write_directory / f"{act.split('/')[2]}.json"
+
+            with open(file_name, "w") as json_file:
+                json.dump(ros_json, json_file, indent=4)
+
+            print(json.dumps(ros_json, indent=4))
 
 
 

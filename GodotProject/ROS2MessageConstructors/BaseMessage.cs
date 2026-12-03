@@ -1,12 +1,12 @@
 using Godot;
-using Newtonsoft.Json.Linq;
-using System;
+using System.Text.Json;
 
 namespace ROS2Messages;
 
-[Tool]
-[GlobalClass]
-public abstract partial class BaseMessage : Resource {
-    public abstract JObject toJson();
-    public abstract BaseMessage loadJson(JObject json);
+public interface BaseMessage{
+    public string to_json()
+    {
+        return JsonSerializer.Serialize(this);
+    }
+    public abstract BaseMessage from_json(string json);
 }

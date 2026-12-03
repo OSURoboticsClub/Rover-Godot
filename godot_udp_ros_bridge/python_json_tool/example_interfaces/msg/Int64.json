@@ -1,7 +1,0 @@
-{
-    "topic": "",
-    "msgType": "example_interfaces/msg/Int64",
-    "data": {
-        "data": 0
-    }
-}

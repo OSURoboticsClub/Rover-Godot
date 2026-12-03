@@ -4,7 +4,7 @@ from PyQt6.QtWidgets import (QApplication, QWidget, QLabel, QVBoxLayout,
 from PyQt6.QtCore import Qt
 from processes import Processes
 import os
-
+from pathlib import Path
 class JsonGenGUI:
     def __init__(self):
         # Initialize ROS 2 message processor
@@ -12,7 +12,7 @@ class JsonGenGUI:
         self.proc.process_msgs()
         self.proc.assign_libs_and_count()
 
-        self.dir_path = os.getcwd()
+        self.dir_path = str(Path(os.getcwd()).parent.parent / "GodotProject" / "ROS2MessageConstructors" / "Cs" )
         print(self.dir_path)
 
 
@@ -35,14 +35,18 @@ class JsonGenGUI:
         self.main_label = QLabel("ROS2 Message Overview")
         self.main_label.setStyleSheet("font-size: 24px; font-weight: bold;")
         
-        self.button = QPushButton("Process messages")
-        self.button.clicked.connect(self.on_button_clicked)
+        self.jsonButton = QPushButton("Process messages JSON")
+        self.csButton = QPushButton("Process messages CSharp")
+
+        self.jsonButton.clicked.connect(self.on_json_button_clicked)
+        self.csButton.clicked.connect(self.on_cs_button_clicked)
 
         self.dir_button = QPushButton("Select Directory to save JSON...")
         self.dir_button.clicked.connect(self.select_directory)
         
         top_layout.addWidget(self.main_label)
-        top_layout.addWidget(self.button)
+        top_layout.addWidget(self.jsonButton)
+        top_layout.addWidget(self.csButton)
         top_layout.addWidget(self.dir_button)
         
 
@@ -137,10 +141,14 @@ class JsonGenGUI:
             self.proc.action_libs[lib_name] = is_checked
 
 
-    def on_button_clicked(self):
-        """This function (slot) runs when the button is clicked."""
-        print("Processing...")
+    def on_json_button_clicked(self):
+        """This function (slot) runs when the process json button is clicked."""
+        print("Processing Json...")
         self.proc.convert_to_json(self.dir_path)
+    def on_cs_button_clicked(self):
+        """This function (slot) runs when the process csharp button is clicked."""
+        print("Processing Csharp...")
+        self.proc.convert_to_csharp(self.dir_path)
 
     def select_directory(self):
         print("Here")
