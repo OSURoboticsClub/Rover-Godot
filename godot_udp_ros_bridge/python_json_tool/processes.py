@@ -127,6 +127,7 @@ class Processes:
                 
             data_type = parts[0]
             data_label = parts[1]
+            print(data_label)
             
             if self.is_primitive_type(data_type):
                 result[data_label] = self.get_default_value(data_type)
@@ -283,6 +284,8 @@ class Processes:
                 json.dump(ros_json, json_file, indent=4)
 
             print(json.dumps(ros_json, indent=4))
+    
+            
     def convert_to_csharp(self,save_dir):
         for msg in self.message_dict:
             if self.message_libs[msg.split("/")[0]]:
@@ -301,7 +304,7 @@ class Processes:
                 file_name = write_directory / f"Exportable{className}.cs"
 
                 
-                fileContent = newROS2SharpFile.createMessageFile(line_data, className, msg, namespace)
+                fileContent = newROS2SharpFile.createMessageFile(line_data, className, msg, namespace, newROS2SharpFile.get_leading_comment(lines))
 
                 with open(file_name, "w") as file:
                     file.write(fileContent)
@@ -317,6 +320,9 @@ class Processes:
                 text=True,
                 check=True
             )
+
+
+
             lines = output.stdout.strip().split("\n")
 
             newROS2SharpFile = ROS2CSharpService()
@@ -334,7 +340,7 @@ class Processes:
             className = srv.split('/')[2]
             file_name = write_directory / f"Exportable{className}.cs"
 
-            fileContent = newROS2SharpFile.createServiceFile(request_data, response_data, className, srv, namespace)
+            fileContent = newROS2SharpFile.createServiceFile(request_data, response_data, className, srv, namespace, comment = newROS2SharpFile.get_leading_comment(lines))
 
             with open(file_name, "w") as file:
                 file.write(fileContent)

@@ -1,3 +1,6 @@
+// THIS FILE IS AUTO GENERATED THROUGH THE SCRIPT IN ROVER-GODOT/godot_udp_ros_bridge/python_josn_tool
+// DO NOT MANUALLY EDIT THE CONTENT OF THIS FILE, INSTEAD EDIT THE GENERATOR SCRIPT
+
 // JSON PREVIEW :
 //{
 //   "service": "",
@@ -9,34 +12,29 @@
 
 using Godot;
 using System.Text.Json;
+using System.Collections.Generic;
+using Godot.Collections;
+using System.Linq;
 
 namespace ROS2Messages.std_srvs.srv;
 
 public class Empty : BaseService {
-	public record Request () {}
-	public record Response () {}
-	public string service = "";
-	public string srvType = "std_srvs/srv/Empty";
-	public Request request = new Request();
-	public Response response = new Response();
-	public Empty(){}
-	public Empty from_json(string json) {
-		return JsonSerializer.Deserialize<Empty>(json);
+	public record Request () {
 	}
-}
-
-[GlobalClass]
-public partial class ExportableEmpty : BaseExportableService {
-	[Export] public string service = "";
-	[Export] public string srvType = "std_srvs/srv/Empty";
-	public ExportableEmpty(){}
-	public static explicit operator BaseService(ExportableEmpty obj) {
-		Empty returnValue = new Empty()
-		{
-			service = obj.service,
-			srvType = obj.srvType
-		};
-		return returnValue;
+	public record Response () {
+	}
+	/** <summary>The path to the service you are sending to.</summary> */
+	public override string service { get; set; }= "";
+	/** <summary>The type of service you are sending.</summary> */
+	public override string srvType { get; set; }= "std_srvs/srv/Empty";
+	public Request request { get; set; }= new();
+	public Response response { get; set; }= new();
+	public Empty(){}
+	public override string to_json() {
+		return JsonSerializer.Serialize(this);
+	}
+	public override Empty from_json(string json) {
+		return JsonSerializer.Deserialize<Empty>(json);
 	}
 }
 

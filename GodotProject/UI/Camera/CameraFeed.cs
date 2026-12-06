@@ -8,6 +8,8 @@ using System.ComponentModel;
 using System.Runtime.InteropServices;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
+using ROS2Messages.std_srvs.srv;
+using static ROS2Messages.std_srvs.srv.SetBool;
 /** Code generated partially by Gemini */
 /// <summary>
 /// A CameraStream variant for reading from Gstreamer, with additional functionality for the CameraFeed scene, like switching streams, pausing, and taking photos
@@ -34,13 +36,17 @@ public partial class CameraFeed : GodotCameraStream
     /// <param name="state"> Whether to enable or disable the camera</param>
     public void sendCameraToggleMessage(CameraEntry entry, bool state)
     {
-        JObject msg = JObject.Parse(Json.Stringify(set_bool_service.Data));
 
-        msg["service"] = ToggleServiceName(entry);
-        msg["request"]["data"] = state;
+        SetBool msg = new SetBool
+        {
+            service = ToggleServiceName(entry),
+            request = new(){
+                data = state
+            }
+        };
 
         GD.Print($"[{entry.serviceNamespace}] toggle_camera({state}) sent (no wait).");
-        try {UdpController.inst.SendClientReq(msg.ToString());}
+        try {msg.send_request();}
         finally {}
     }
 
