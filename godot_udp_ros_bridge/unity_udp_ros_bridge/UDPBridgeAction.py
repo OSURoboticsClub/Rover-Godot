@@ -3,7 +3,7 @@ from rclpy.action import ActionClient
 from rclpy.node import Node
 from rosidl_runtime_py.utilities import get_action
 
-from godot_udp_ros_bridge.UDPServer import UDPServer
+from unity_udp_ros_bridge.UDPServer import UDPServer
 from threading import Thread, Lock
 
 import json
@@ -96,9 +96,7 @@ class UDPBridgeAction(Node):
                     "JSON missing required keys 'action' or 'actionType'"
                 )
                 return
-            self.get_logger().error(
-                "JSON missing required keys 'action' or 'actionType'"
-            )
+            
             if action_type not in self.action_type_cache:
                 self.action_type_cache[action_type] = get_action(action_type)
 
