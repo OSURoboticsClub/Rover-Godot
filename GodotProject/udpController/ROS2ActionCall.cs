@@ -7,8 +7,13 @@ using System.Text.Json;
 public interface IROS2ActionCall
 {
 	public ulong last_update_timestamp {get; set;}
-	/** <summary>Whether the action call has either recieved a response or timed out. </summary> */
+	/** <summary> Whether the action call has finished with a result or timed out. </summary> */
 	public bool resolved {get; set;}
+
+    /**
+     * Whether or not the action request succeeded
+     */
+	public bool accepted {get; set; }
 	
 	/** <summary>Calls the response_recieved with timeout = true, and response = null</summary> */
 	public void timeout();
@@ -25,14 +30,20 @@ public partial class ROS2ActionCall<T> : IROS2ActionCall where T : BaseAction
 	/** <summary>
 	/* Called when the action result is recieved, or if the action times out.
 	/* 
-	/* The BaseAction with the response section filled out, 
-	* and a bool representing whether the response timed out or not 
+	/* The BaseAction with the response section filled out,
+	* and a bool representing whether the timed out or not
 	* (If it times out, the BaseAction will be null).
 	* </summary> */
 	public event Action<T, bool> on_result_recieved;
 	public ulong last_update_timestamp {get; set; } = 0;
-	/** <summary> Whether the service call has either recieved a response or timed out. </summary> */
+	/** <summary> Whether the action call has finished with a result or timed out. </summary> */
 	public bool resolved {get; set; } = false;
+
+    /**
+     * Whether or not the action request succeeded
+     */
+	public bool accepted {get; set; } = false;
+
 	public ROS2ActionCall(T action)
 	{
 		this.action = action;

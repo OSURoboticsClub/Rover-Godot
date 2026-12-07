@@ -33,6 +33,7 @@ public partial class UdpController : Node
 
     [ExportCategory("UDP Configuration")]
     [Export] string serverIP = "127.0.0.1";
+
     [ExportGroup("UDP Ports")]
     [Export] int publishSendPort = 65434;
 
@@ -44,9 +45,10 @@ public partial class UdpController : Node
 
     [Export] int actionSendPort = 65439;
     [Export] int actionReceivePort = 65440;
-    [ExportCategory("Timeout Configuration")]
-    [Export] public ulong serviceCallTimeout = 5; 
 
+    [ExportCategory("Timeout Configuration")]
+    [Export] public ulong serviceCallTimeout = 5; // how long to wait before timing out a service request (in seconds)
+    [Export] public ulong actionCallTimeout = 5; // how long to wait before timing out a action request (in seconds)
 
     [ExportCategory("Connection Status")]
     [Export] public bool showDebugLogs = true;
@@ -111,7 +113,7 @@ public partial class UdpController : Node
 
         if(showDebugLogs)
             GD.Print("UDP Controller initialized!");
-        
+
     }
 
     /**
@@ -149,14 +151,16 @@ public partial class UdpController : Node
                 Empty message = JsonSerializer.Deserialize<Empty>(jsonString);
 
                 if(string.IsNullOrEmpty(message.service)) continue;
-                
+
                 if(showDebugLogs)
+                {
                     GD.Print($"Updated response for service {message.service}");
                     GD.Print($"Service Respose: ", jsonString);
+                }
 
                 serviceListeners[message.service].addResponse(jsonString);
                 serviceListeners.Remove(message.service);
-                
+
             }
             catch(System.Exception e)
             {
@@ -175,14 +179,36 @@ public partial class UdpController : Node
                 JObject message = JObject.Parse(jsonString);
 
                 string actionName = message["action"]?.ToString();
-                if(!string.IsNullOrEmpty(actionName))
+                if(string.IsNullOrEmpty(actionName))
+                    continue;
+
+                if(message.ContainsKey("accepted"))
+                {
+                    if(message["accepted"].Value<bool>())
+                    {
+                        if(showDebugLogs)
+                            GD.Print($"Request for action {actionName} succeeded");
+                        actionListeners[actionName].accepted = true;
+                    }
+                    else
+                    {
+                        if(showDebugLogs)
+                            GD.Print($"Request for action {actionName} failed");
+                        actionListeners[actionName].timeout();
+                    }
+                }
+                else if(message.ContainsKey("cancel") && message["cancel"].Value<bool>())
+                {
+                    if(showDebugLogs)
+                        GD.Print($"Cancellation for action {actionName} succeeded");
+                    actionListeners[actionName].timeout();
+                }
+                else
                 {
                     if(showDebugLogs)
                         GD.Print($"Updated response for action {actionName}");
                     if (actionListeners[actionName].add_update(jsonString))
-                    {
                         actionListeners.Remove(actionName);
-                    }
                 }
             }
             catch(System.Exception e)
@@ -198,10 +224,26 @@ public partial class UdpController : Node
                 serviceListeners.Remove(serviceKey);
                 continue;
             }
+
             if(Time.GetTicksMsec() - serviceCall.sent_timestamp > serviceCallTimeout * 1000)
             {
                 serviceCall.timeout();
                 serviceListeners.Remove(serviceKey);
+                continue;
+            }
+        }
+
+        foreach (var (actionKey, actionCall) in actionListeners)
+        {
+            if(actionCall.resolved) {
+                actionListeners.Remove(actionKey);
+                continue;
+            }
+
+            if(!actionCall.accepted && Time.GetTicksMsec() - actionCall.last_update_timestamp > actionCallTimeout * 1000)
+            {
+                actionCall.timeout();
+                actionListeners.Remove(actionKey);
                 continue;
             }
         }
@@ -214,7 +256,7 @@ public partial class UdpController : Node
      * @param msgType a ROS interface string describing the type of data that will be received
      */
     public ROS2MessageSubscriber<T> ConfigureSubscription<T>(string topic, string msgType="") where T : BaseMessage, new()
-    {  
+    {
         if(string.IsNullOrEmpty(msgType)) msgType = new T().msgType;
         string message = topic + ";" + msgType;
 
@@ -242,7 +284,7 @@ public partial class UdpController : Node
             GD.Print(newSubscriber.message.msgType);
             subscriptionListeners[topic] = newSubscriber;
 
-            
+
             if(showDebugLogs)
                 GD.Print($"Configured subscription for {topic}");
             return newSubscriber;
@@ -257,7 +299,7 @@ public partial class UdpController : Node
     /**
      * Publishes to a ROS topic
      *
-     * @param message a string containing the JSON to be sent to ROS, in the format specified in README.md
+     * @param message any ROS2 Message class
      */
     public void PublishMessage(BaseMessage message)
     {
@@ -274,7 +316,7 @@ public partial class UdpController : Node
             publishSend.PutPacket(data);
 
             if(showDebugLogs)
-                GD.Print($"Published: {message}");
+                GD.Print($"Published: {json_string}");
         }
         catch(System.Exception e)
         {
@@ -285,9 +327,9 @@ public partial class UdpController : Node
     /**
      * Makes a request to a ROS service and waits for a response
      *
-     * @param message a string containing the JSON to be sent to ROS, in the format specified in README.md
+     * @param message any ROS2 Service class
      * @param serviceKey an optional parameter containing the key for the service the request is being made to
-     * @return a JObject representing the response if recieved, or an empty JObject if the function times out
+     * @return a ROS2ServiceCall containing the information for the service
      */
     public ROS2ServiceCall<T> PublishClientReq<T>(T message, string serviceKey = null) where T : BaseService
     {
@@ -298,8 +340,8 @@ public partial class UdpController : Node
 
         try
         {
-            var call = new ROS2ServiceCall<T>(message);
-            if(string.IsNullOrEmpty(serviceKey)) 
+            ROS2ServiceCall<T> call = new ROS2ServiceCall<T>(message);
+            if(string.IsNullOrEmpty(serviceKey))
                 serviceKey = message.service;
 
             byte[] data = Encoding.UTF8.GetBytes(message.to_json());
@@ -307,11 +349,15 @@ public partial class UdpController : Node
 
             if(showDebugLogs)
                 GD.Print($"Made service request for {serviceKey} (will wait for response)");
-            
+
             call.sent_timestamp = Time.GetTicksMsec();
             call.resolved = false;
-            if(serviceListeners.ContainsKey(serviceKey)) serviceListeners[serviceKey].timeout();
+
+            if(serviceListeners.ContainsKey(serviceKey))
+                serviceListeners[serviceKey].timeout();
+
             serviceListeners[serviceKey] = call;
+
             return call;
         }
         catch(System.Exception e)
@@ -322,13 +368,12 @@ public partial class UdpController : Node
 
     }
 
-    
-     
-     /**
-     * Makes a request to a ROS service and does not wait for a response
-     *
-     * @param message a string containing the JSON to be sent to ROS, in the format specified in README.md
-     */
+
+    /**
+    * Makes a request to a ROS service and does not wait for a response
+    *
+    * @param message any ROS2 Service class
+    */
     public void SendClientReq(BaseService message)
     {
         if(serviceSend == null)
@@ -348,18 +393,18 @@ public partial class UdpController : Node
         }
     }
 
-    
-     /**
-     * Requests ROS to start an action
-     *
-     * @param message a string containing the JSON to be sent to ROS, in the format specified in README.md
-     * @param actionName an optional parameter containing the name for the action the request is being made to
-     */
+    /**
+    * Requests ROS to start an action
+    *
+    * @param message any ROS2 Action class
+    * @param actionName an optional parameter containing the name for the action the request is being made to
+    * @return a ROS2ActionCall containing the information for the service
+    */
     public ROS2ActionCall<T> PublishActionReq<T>(T message, string actionName = null) where T : BaseAction
     {
         if(actionSend == null)
         {
-            GD.PrintErr("Connection for making service requests not established");
+            GD.PrintErr("Connection for making action requests not established");
             return null;
         }
 
@@ -367,9 +412,7 @@ public partial class UdpController : Node
         {
             var call = new ROS2ActionCall<T>(message);
             if(string.IsNullOrEmpty(actionName))
-            {
                 actionName = message.action;
-            }
 
             GD.Print("Sent action", message.to_json());
 
@@ -391,6 +434,35 @@ public partial class UdpController : Node
             GD.PrintErr($"Failed to make action request: {e.Message}");
         }
         return null;
+    }
+
+    /**
+     * Request ROS to cancel an action
+     *
+     * @param actionName the name of the action being cancelled
+     */
+    public void CancelAction(string actionName)
+    {
+        if(actionSend == null)
+        {
+            GD.PrintErr("Connection for making action requests not established");
+            return;
+        }
+
+        try
+        {
+            byte[] data = Encoding.UTF8.GetBytes($"{{\"action\": \"{actionName}\", \"cancel\": true}}");
+            actionSend.PutPacket(data);
+
+            if(showDebugLogs)
+                GD.Print($"Made cancel request for {actionName}");
+
+            return;
+        }
+        catch(System.Exception e)
+        {
+            GD.PrintErr($"Failed to make action request: {e.Message}");
+        }
     }
 
     public void _Exit_Tree()
