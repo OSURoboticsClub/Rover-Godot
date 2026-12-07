@@ -2,12 +2,13 @@ from . import ROS2CSharpBase, ROS2Record, get_legal_variable_name, msgType
 import json
 class ROS2CSharpService(ROS2CSharpBase):
 
-    def createServiceFile(self, request_data : dict, response_data : dict, className : str, srv : str, namespace : str = "", comment = "") -> str:
+    def createServiceFile(self, lines : list[str], className : str, srv : str, namespace : str = "", comment = "") -> str:
+        request_data, response_data, nested_req, nested_resp =  self.parse_service_structure(lines)
         ros_json = self.simplifyLineData({
             "service": "",
             "srvType": srv,
-            "request": request_data,
-            "response": response_data
+            "request": nested_req,
+            "response": nested_resp
         })
 
         _, reqRecords = ROS2Record("Request").fromLines(request_data, [])

@@ -1,5 +1,6 @@
 using Godot;
 using Gst;
+using ROS2Messages.geometry_msgs.msg;
 using ROS2Messages.std_srvs.srv;
 using System;
 using System.Text.Json;
@@ -17,8 +18,9 @@ public partial class test : Node
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
 	{
-		SetBool jsonBool = new SetBool();
-		UdpController.inst.PublishClientReq<SetBool>(new ROS2ServiceCall<SetBool>(jsonBool));
+		Accel jsonBool = new Accel();
+		//UdpController.inst.PublishClientReq<SetBool>(new ROS2ServiceCall<SetBool>(jsonBool));
+		GD.Print(jsonBool.to_json());
 	}
 
 	// Called every frame. 'delta' is the elapsed time since the previous frame.

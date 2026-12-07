@@ -105,6 +105,7 @@ class ROS2CSharpBase:
         default value for a variable of that type, and the tuple[1] is the comment associated with that variable 
         """
         result = {}
+        nested = {}
         i = start_idx
         
         while i < len(lines):
@@ -138,18 +139,19 @@ class ROS2CSharpBase:
             
             if self.is_primitive_type(data_type):
                 result[data_label] = (self.get_default_value(data_type), comment)
+                nested[data_label] = self.get_default_value(data_type)[0]
                 i += 1
             else:
                 if '[' in data_type:
                     data_type=  f"List<{data_type[:-2]}>"
                 result[data_label] = ((data_type.replace("/", "."), "new()"), comment)
-                nested_data, new_idx = self.parse_message_structure(
+                _, new_idx, nested_data= self.parse_message_structure(
                     lines, i + 1, indent_level + 1
                 )
-                # result[data_label] = nested_data
+                nested[data_label] = nested_data
                 i = new_idx
         
-        return result, i
+        return result, i, nested
     def parse_service_structure(self, lines : list[str]):
         """
         Parses the service structure in a way condusive to converting into a C# class
@@ -166,10 +168,10 @@ class ROS2CSharpBase:
         request_lines = lines[:sep_index]
         response_lines = lines[sep_index + 1:]
 
-        request_data, _ = self.parse_message_structure(request_lines)
-        response_data, _ = self.parse_message_structure(response_lines)
+        request_data, _, nested_request = self.parse_message_structure(request_lines)
+        response_data, _, nested_response = self.parse_message_structure(response_lines)
 
-        return request_data, response_data
+        return request_data, response_data, nested_request, nested_response
 
     def parse_action_structure(self, lines):
         """
@@ -198,11 +200,11 @@ class ROS2CSharpBase:
         result_lines = lines[first_separator + 1:second_separator]
         feedback_lines = lines[second_separator + 1:]
         
-        goal_msg, _ = self.parse_message_structure(goal_lines)
-        result_msg, _ = self.parse_message_structure(result_lines)
-        feedback_msg, _ = self.parse_message_structure(feedback_lines)
+        goal_msg, _, nested_goal = self.parse_message_structure(goal_lines)
+        result_msg, _, nested_result = self.parse_message_structure(result_lines)
+        feedback_msg, _, nested_feedback = self.parse_message_structure(feedback_lines)
         
-        return goal_msg, result_msg, feedback_msg
+        return goal_msg, result_msg, feedback_msg, nested_goal, nested_result, nested_feedback
     
     def do_indent(self, string : str):
         """Attempts to apply the proper indent formatting to the given string"""

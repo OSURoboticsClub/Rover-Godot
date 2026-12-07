@@ -267,7 +267,7 @@ public partial class UdpController : Node
      * @param serviceKey an optional parameter containing the key for the service the request is being made to
      * @return a JObject representing the response if recieved, or an empty JObject if the function times out
      */
-    public async void PublishClientReq<T>(ROS2ServiceCall<T> call, string serviceKey = null) where T : BaseService
+    public ROS2ServiceCall<T> PublishClientReq<T>(T message, string serviceKey = null) where T : BaseService
     {
         if(serviceSend == null)
         {
@@ -276,6 +276,7 @@ public partial class UdpController : Node
 
         try
         {
+            var call = new ROS2ServiceCall<T>(message);
             if(string.IsNullOrEmpty(serviceKey)) 
                 serviceKey = call.request.service;
 
@@ -289,12 +290,13 @@ public partial class UdpController : Node
             call.resolved = false;
             if(serviceListeners.ContainsKey(serviceKey)) serviceListeners[serviceKey].timeout();
             serviceListeners[serviceKey] = call;
-
+            return call;
         }
         catch(System.Exception e)
         {
             GD.PrintErr($"Failed to make service request: {e.Message}");
         }
+        return null;
 
     }
 
@@ -331,7 +333,7 @@ public partial class UdpController : Node
      * @param message a string containing the JSON to be sent to ROS, in the format specified in README.md
      * @param actionName an optional parameter containing the name for the action the request is being made to
      */
-    public void PublishActionReq(string message, string actionName = null)
+    public void PublishActionReq(BaseAction message, string actionName = null)
     {
         if(actionSend == null)
         {
@@ -343,11 +345,10 @@ public partial class UdpController : Node
         {
             if(string.IsNullOrEmpty(actionName))
             {
-                JObject messageObject = JObject.Parse(message);
-                actionName = messageObject["action"].ToString();
+                actionName = message.action;
             }
 
-            byte[] data = Encoding.UTF8.GetBytes(message);
+            byte[] data = Encoding.UTF8.GetBytes(message.to_json());
             actionSend.PutPacket(data);
 
             if(showDebugLogs)

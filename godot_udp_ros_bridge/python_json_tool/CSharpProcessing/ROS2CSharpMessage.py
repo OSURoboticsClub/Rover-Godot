@@ -21,17 +21,17 @@ class ROS2CSharpMessage(ROS2CSharpBase):
         returnValue += "}\n}\n"
         
         return returnValue
-    def createMessageFile(self, line_data : dict, className : str, msg : str, namespace : str = "", comment = "") -> str:
-        
+    def createMessageFile(self, lines : list[str], className : str, msg : str, namespace : str = "", comment = "") -> str:
+        line_data, _, nested_data = self.parse_message_structure(lines)
+
         ros_json = self.simplifyLineData({
             "topic": "",
             "msgType": msg,
-            "data": self.simplifyLineData(line_data)
+            "data": self.simplifyLineData(nested_data)
         })
 
         if(comment != ""): comment = f"/** <summary>{comment}</summary> */"
 
-        record, _ = ROS2Record(className).fromLines(line_data, [])
         jsonClass = self.generate_json_serializable_message(className, msg, record, comment, namespace=namespace.split("."))
     
         return self.disclaimer + "// JSON PREVIEW :\n" + self.commment_string(json.dumps(ros_json, indent=3)) + "\n" + self.do_indent(

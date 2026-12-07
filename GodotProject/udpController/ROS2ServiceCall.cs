@@ -20,7 +20,6 @@ public interface IROS2ServiceCall
 	/// Calls the response_recieved with timeout = false, and response = response
 	/// </summary>
 	public void addResponse(string response);
-	public void publish_request();
 }
 
 public partial class ROS2ServiceCall<T> : IROS2ServiceCall where T : BaseService
@@ -57,9 +56,5 @@ public partial class ROS2ServiceCall<T> : IROS2ServiceCall where T : BaseService
 		request = JsonSerializer.Deserialize<T>(response);
 		on_response_recieved?.Invoke(request, true);
 		resolved = true;
-	}
-	public void publish_request()
-	{
-		UdpController.inst.PublishClientReq(this);
 	}
 }

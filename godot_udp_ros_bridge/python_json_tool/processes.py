@@ -2,7 +2,7 @@ import os
 from subprocess import run
 import json
 from pathlib import Path
-from CSharpProcessing import ROS2CSharpMessage, ROS2CSharpService
+from CSharpProcessing import ROS2CSharpMessage, ROS2CSharpService, ROS2CSharpAction
 
 class Processes:
     def __init__(self):
@@ -294,7 +294,6 @@ class Processes:
                 lines = output.stdout.strip().split("\n")
 
                 newROS2SharpFile = ROS2CSharpMessage()
-                line_data, _ = newROS2SharpFile.parse_message_structure(lines)
 
                 write_directory = Path(save_dir) / msg.split("/")[0] / msg.split("/")[1]
                 write_directory.mkdir(parents=True, exist_ok=True)
@@ -304,7 +303,7 @@ class Processes:
                 file_name = write_directory / f"Exportable{className}.cs"
 
                 
-                fileContent = newROS2SharpFile.createMessageFile(line_data, className, msg, namespace, newROS2SharpFile.get_leading_comment(lines))
+                fileContent = newROS2SharpFile.createMessageFile(lines, className, msg, namespace, newROS2SharpFile.get_leading_comment(lines))
 
                 with open(file_name, "w") as file:
                     file.write(fileContent)
@@ -327,8 +326,6 @@ class Processes:
 
             newROS2SharpFile = ROS2CSharpService()
 
-            request_data, response_data =  newROS2SharpFile.parse_service_structure(lines)
-
             write_directory = (
                 Path(save_dir) /
                 srv.split("/")[0] /
@@ -340,7 +337,7 @@ class Processes:
             className = srv.split('/')[2]
             file_name = write_directory / f"Exportable{className}.cs"
 
-            fileContent = newROS2SharpFile.createServiceFile(request_data, response_data, className, srv, namespace, comment = newROS2SharpFile.get_leading_comment(lines))
+            fileContent = newROS2SharpFile.createServiceFile(lines, className, srv, namespace, comment = newROS2SharpFile.get_leading_comment(lines))
 
             with open(file_name, "w") as file:
                 file.write(fileContent)
@@ -358,15 +355,7 @@ class Processes:
 
             lines = output.stdout.strip().split("\n")
 
-            goal_msg, result_msg, feedback_msg = self.parse_action_structure(lines)
-
-            ros_json = {
-                "action": "",
-                "actionType": srv,
-                "goal": goal_msg,
-                "result": result_msg,
-                "feedback": feedback_msg
-            }
+            newROS2SharpFile = ROS2CSharpAction()
 
             write_directory = (
                 Path(save_dir) /
@@ -375,12 +364,15 @@ class Processes:
             )
             write_directory.mkdir(parents=True, exist_ok=True)
 
-            file_name = write_directory / f"{act.split('/')[2]}.json"
+            namespace = f"ROS2Messages.{act.split("/")[0]}.{act.split("/")[1]}"
+            className = act.split('/')[2]
+            file_name = write_directory / f"{act.split('/')[2]}.cs"
 
-            with open(file_name, "w") as json_file:
-                json.dump(ros_json, json_file, indent=4)
+            fileContent = newROS2SharpFile.createActioionFile(lines, className, srv, namespace, comment = newROS2SharpFile.get_leading_comment(lines))
+            
+            with open(file_name, "w") as file:
+                file.write(fileContent)
 
-            print(json.dumps(ros_json, indent=4))
 
 
 
