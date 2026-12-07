@@ -17,20 +17,27 @@ public interface IROS2ActionCall
 	/// </summary>
 	public void timeout();
 	/// <summary>
-	/// Calls the response_recieved with timeout = false, and response = response
+	/// Adds the given feedback/result, returns true if the action is complete
 	/// </summary>
-	public void addResponse(string response);
+	public bool add_update(string response);
 }
 
-public partial class ROS2ActionCall<T> : IROS2ServiceCall where T : BaseAction
+public partial class ROS2ActionCall<T> : IROS2ActionCall where T : BaseAction
 {
 	public T action;
 	/// <summary>
-	/// The BaseService with the response section filled out, 
-	/// and a bool representing whether the response timed out or not 
-	/// (If it times out, the BaseService will be null).
+	/// Called on feedback recieved
 	/// </summary>
-	public event Action<T, bool> on_response_recieved;
+	public event Action<T> on_feedback_recieved;
+
+	/// <summary>
+	/// Called when the action result is recieved, or if the action times out.
+	/// 
+	/// The BaseAction with the response section filled out, 
+	/// and a bool representing whether the response timed out or not 
+	/// (If it times out, the BaseAction will be null).
+	/// </summary>
+	public event Action<T, bool> on_result_recieved;
 	public ulong sentTimestamp {get; set; } = 0;
 	/// <summary>
 	/// Whether the service call has either recieved a response or timed out.
@@ -45,16 +52,20 @@ public partial class ROS2ActionCall<T> : IROS2ServiceCall where T : BaseAction
 	/// </summary>
 	public void timeout()
 	{
-		on_response_recieved?.Invoke(null, true);
+		on_result_recieved?.Invoke(null, true);
 		resolved = true;
 	}
-	/// <summary>
-	/// Calls the response_recieved with timeout = false, and response = response
-	/// </summary>
-	public void addResponse(string response)
+	/// <summary> Calls the response_recieved with timeout = false, and response = response </summary>
+	/// <returns> Whether this update contains the response. </returns>
+	public bool add_update(string response)
 	{
 		action = JsonSerializer.Deserialize<T>(response);
-		on_response_recieved?.Invoke(action, true);
-		resolved = true;
+		if (action.has_result())
+		{
+			resolved = true;
+			on_result_recieved?.Invoke(action, false);
+			return true;
+		}
+		return false;
 	}
 }

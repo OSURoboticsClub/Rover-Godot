@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://djm2vwxk0auc6"]
+
+[ext_resource type="Script" uid="uid://caif0bdpr6xi2" path="res://udpController/UdpController.cs" id="1_lwgpk"]
+
+[node name="UdpController" type="Node2D" unique_id=1927414039]
+script = ExtResource("1_lwgpk")

@@ -54,7 +54,7 @@ public partial class ROS2ServiceCall<T> : IROS2ServiceCall where T : BaseService
 	public void addResponse(string response)
 	{
 		request = JsonSerializer.Deserialize<T>(response);
-		on_response_recieved?.Invoke(request, true);
+		on_response_recieved?.Invoke(request, false);
 		resolved = true;
 	}
 }

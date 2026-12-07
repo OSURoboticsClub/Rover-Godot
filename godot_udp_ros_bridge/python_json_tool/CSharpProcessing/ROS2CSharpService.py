@@ -1,4 +1,4 @@
-from . import ROS2CSharpBase, ROS2Record, get_legal_variable_name, msgType
+from . import ROS2CSharpBase, CSRecord, msgType
 import json
 class ROS2CSharpService(ROS2CSharpBase):
 
@@ -11,8 +11,8 @@ class ROS2CSharpService(ROS2CSharpBase):
             "response": nested_resp
         })
 
-        _, reqRecords = ROS2Record("Request").fromLines(request_data, [])
-        _, respRecords = ROS2Record("Response").fromLines(response_data, [])
+        _, reqRecords = CSRecord("Request").fromLines(request_data, [])
+        _, respRecords = CSRecord("Response").fromLines(response_data, [])
     
         if(comment != ""): comment = f"/** <summary>{comment}</summary> */"
 

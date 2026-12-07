@@ -1,21 +1,21 @@
-from . import ROS2CSharpBase, ROS2Record, get_legal_variable_name, msgType, create_cs_variable
+from . import ROS2CSharpBase, CSRecord, msgType, CSVar
 import json
 class ROS2CSharpMessage(ROS2CSharpBase):
     def generate_json_serializable_message(self, 
                                                  className: str, 
                                                  typeValue : str,
-                                                 record : ROS2Record, leading_comment = "", namespace = ""
+                                                 record : CSRecord, leading_comment = "", namespace = ""
                                                  ) -> str:
         returnValue = f"namespace {str(".".join(namespace[:-1]))}" + "{\n"
         returnValue += leading_comment + "\n"
-        returnValue += record.toString()
+        returnValue += record.definition_string()
         returnValue += "\n namespace msg {\n"
-        returnValue += self.generate_json_serializable_class(className, 
+        returnValue += self.generate_json_serializable_class(className + "Message", 
                                                              msgType.MESSAGE, 
                                                              typeValue, 
                                                              [], 
                                                              leading_comment, 
-                                                             topLevelRecords=[(f"{namespace[1]}.{className}",f"data")]
+                                                             variables=[CSVar(f"{namespace[1]}.{className}", "data", "new()")]
                                                             )
     
         returnValue += "}\n}\n"
@@ -31,6 +31,8 @@ class ROS2CSharpMessage(ROS2CSharpBase):
         })
 
         if(comment != ""): comment = f"/** <summary>{comment}</summary> */"
+
+        record, _ = CSRecord(className).fromLines(line_data)
 
         jsonClass = self.generate_json_serializable_message(className, msg, record, comment, namespace=namespace.split("."))
     

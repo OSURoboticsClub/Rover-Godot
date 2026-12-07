@@ -29,6 +29,8 @@ public partial class UdpController : Node
 
     private Dictionary<string, JObject> latestMessages         = new Dictionary<string, JObject>();
     private Dictionary<string, IROS2ServiceCall> serviceListeners = new Dictionary<string, IROS2ServiceCall>();
+    private Dictionary<string, IROS2ActionCall> actionListeners = new Dictionary<string, IROS2ActionCall>();
+
     private Dictionary<string, JObject> latestActionResponses  = new Dictionary<string, JObject>();
 
     [ExportCategory("UDP Configuration")]
@@ -178,6 +180,7 @@ public partial class UdpController : Node
                     if(showDebugLogs)
                         GD.Print($"Updated response for action {actionName}");
                     latestActionResponses[actionName] = message;
+                    actionListeners[actionName].add_update(jsonString);
                 }
             }
             catch(System.Exception e)
@@ -278,9 +281,9 @@ public partial class UdpController : Node
         {
             var call = new ROS2ServiceCall<T>(message);
             if(string.IsNullOrEmpty(serviceKey)) 
-                serviceKey = call.request.service;
+                serviceKey = message.service;
 
-            byte[] data = Encoding.UTF8.GetBytes(call.request.to_json());
+            byte[] data = Encoding.UTF8.GetBytes(message.to_json());
             serviceSend.PutPacket(data);
 
             if(showDebugLogs)
@@ -333,16 +336,17 @@ public partial class UdpController : Node
      * @param message a string containing the JSON to be sent to ROS, in the format specified in README.md
      * @param actionName an optional parameter containing the name for the action the request is being made to
      */
-    public void PublishActionReq(BaseAction message, string actionName = null)
+    public ROS2ActionCall<T> PublishActionReq<T>(T message, string actionName = null) where T : BaseAction
     {
         if(actionSend == null)
         {
             GD.PrintErr("Connection for making service requests not established");
-            return;
+            return null;
         }
 
         try
         {
+            var call = new ROS2ActionCall<T>(message);
             if(string.IsNullOrEmpty(actionName))
             {
                 actionName = message.action;
@@ -353,11 +357,19 @@ public partial class UdpController : Node
 
             if(showDebugLogs)
                 GD.Print($"Made action request for {actionName}");
+
+            call.sentTimestamp = Time.GetTicksMsec();
+            call.resolved = false;
+            if(serviceListeners.ContainsKey(actionName)) serviceListeners[actionName].timeout();
+            actionListeners[actionName] = call;
+
+            return call;
         }
         catch(System.Exception e)
         {
             GD.PrintErr($"Failed to make action request: {e.Message}");
         }
+        return null;
     }
 
     /**

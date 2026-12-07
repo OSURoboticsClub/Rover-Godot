@@ -4,7 +4,7 @@ import os
 from subprocess import run
 import json
 from pathlib import Path
-from . import get_legal_variable_name, tabs, ROS2Record, msgType, create_cs_variable
+from . import tabs, CSRecord, msgType, CSVar, CSFunction
 
 godotHeader = """
 using Godot;
@@ -138,7 +138,8 @@ class ROS2CSharpBase:
 
             
             if self.is_primitive_type(data_type):
-                result[data_label] = (self.get_default_value(data_type), comment)
+                defVal = self.get_default_value(data_type)
+                result[data_label] = CSVar(defVal[0], data_label, defVal[1], comment)
                 nested[data_label] = self.get_default_value(data_type)[0]
                 i += 1
             else:
@@ -234,24 +235,25 @@ class ROS2CSharpBase:
                                          className: str, 
                                          messageType : msgType, 
                                          typeValue : str,
-                                         records : list[ROS2Record], leading_comment = "",
-                                         topLevelRecords=None) -> str:
-        recordsString = ""
+                                         records : list[CSRecord], 
+                                         leading_comment = "",
+                                         variables : list[CSVar]=None,
+                                         additionalFunctions : list[CSFunction] = []) -> str:
         if(messageType == msgType.MESSAGE):
             nameString = "topic"
             typeString = "msgType"
             baseClass = "BaseMessage"
-            if(topLevelRecords == None): topLevelRecords = [("Data", "data")]
+            if(variables == None): variables = [CSVar("Data", "data", "new()")]
         elif(messageType == msgType.SERVICE):
             nameString = "service"
             typeString = "srvType"
             baseClass = "BaseService"
-            if(topLevelRecords == None): topLevelRecords = [("Request","request"), ("Response","response")]
+            if(variables == None): variables = [CSVar("Request","request", "new()"), CSVar("Response","response", "null")]
         else:
             nameString = "action"
             typeString = "actionType"
             baseClass = "BaseAction"
-            if(topLevelRecords == None): topLevelRecords = [("Goal","goal"), ("Result","result"), ("Feedback","feedback")]
+            if(variables == None): variables = [CSVar("Goal","goal", "new()"), CSVar("Result","result", "null"), CSVar("Feedback","feedback", "null")]
 
         classString = ""
         if(leading_comment != ""): classString += leading_comment + "\n"
@@ -260,18 +262,34 @@ class ROS2CSharpBase:
         
 
         for i in records:
-                recordsString += i.toString()
-        classString += recordsString
-        classString += create_cs_variable("string", nameString, "\"\"", override=True, comment=f"The path to the {nameString} you are sending to.")
-        classString += create_cs_variable("string", typeString, f"\"{typeValue}\"", override=True, comment=f"The type of {nameString} you are sending.")
-        for string in topLevelRecords:
-            classString += create_cs_variable(string[0], string[1], "new()")
-        classString += f"public {className}()" + "{" + "}\n"
-        classString += "public override string to_json() {\nreturn JsonSerializer.Serialize(this);\n}\n"
-        classString += f"public override {className} from_json(string json)" + " {\n"
-        classString += f"return JsonSerializer.Deserialize<{className}>(json);\n" +"}\n"
+            classString += i.definition_string() + "\n"
+        classString += "\n"
+        # Add the message recipient, and message type
+        destinationVar = CSVar("string", nameString, "\"\"", f"The path to the {nameString} you are sending to.")
+        typeVar = CSVar("string", typeString, f"\"{typeValue}\"", f"The type of {nameString} you are sending.")
 
-        classString += "}\n"
+        # Add all of the variables
+        for var in [destinationVar, typeVar]:
+            classString += var.definition_string(override=True)
+        for var in variables:
+            classString += var.definition_string()
+
+        # Define the to and from json functions
+        to_json_function = CSFunction(type="string", 
+                                        name="to_json", 
+                                        content="return JsonSerializer.Serialize(this);\n",
+                                        override=True)
+        from_json_function = CSFunction(type=className, 
+                                        name="from_json", 
+                                        args=[CSVar("string","json")], 
+                                        content=f"return JsonSerializer.Deserialize<{className}>(json);\n",
+                                        override=True)
+
+        # Add all functions
+        for function in [to_json_function, from_json_function] + additionalFunctions:
+            classString += function.definition_string() + "\n"
+
+        classString = classString[:-1] + "}\n"
         
         return classString
     

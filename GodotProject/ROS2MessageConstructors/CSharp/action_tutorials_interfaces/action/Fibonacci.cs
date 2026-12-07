@@ -4,7 +4,7 @@
 // JSON PREVIEW :
 //{
 //   "action": "",
-//   "actionType": "visualization_msgs/srv/GetInteractiveMarkers",
+//   "actionType": "action_tutorials_interfaces/action/Fibonacci",
 //   "goal": {
 //      "order": "int"
 //   },
@@ -30,25 +30,43 @@ public class Fibonacci : BaseAction {
 	public record Goal () {
 		public int order { get; set; }= 0;
 	}
+	
 	public record Result () {
 		public List<int> sequence { get; set; }= new();
 	}
+	
 	public record Feedback () {
 		public List<int> partial_sequence { get; set; }= new();
 	}
+	
+	
 	/** <summary>The path to the action you are sending to.</summary> */
 	public override string action { get; set; }= "";
 	/** <summary>The type of action you are sending.</summary> */
-	public override string actionType { get; set; }= "visualization_msgs/srv/GetInteractiveMarkers";
+	public override string actionType { get; set; }= "action_tutorials_interfaces/action/Fibonacci";
 	public Goal goal { get; set; }= new();
-	public Result result { get; set; }= new();
-	public Feedback feedback { get; set; }= new();
-	public Fibonacci(){}
+	public Result result { get; set; }= null;
+	public Feedback feedback { get; set; }= null;
 	public override string to_json() {
-		return JsonSerializer.Serialize(this);
+		var options = new JsonSerializerOptions
+		{
+			DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull
+		};
+		return JsonSerializer.Serialize(this, options);
 	}
+	
 	public override Fibonacci from_json(string json) {
 		return JsonSerializer.Deserialize<Fibonacci>(json);
+	}
+	
+	/** <summary>Returns whether feedback is null, which represents if feedback has been recieved yet.</summary> */
+	public override bool has_feedback() {
+		return feedback != null;
+	}
+	
+	/** <summary>Returns whether result is null, which represents if the action has concluded.</summary> */
+	public override bool has_result() {
+		return result != null;
 	}
 }
 

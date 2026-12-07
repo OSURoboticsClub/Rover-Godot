@@ -7,10 +7,19 @@ namespace ROS2Messages;
 public abstract class BaseAction {
     /** <summary>The path to the action you are sending to.</summary> */
     public abstract string action {get; set; }
+    
     /** <summary>The type of action you are sending.</summary> */
     public abstract string actionType {get; set; }
+
     /** <summary>Converts the action into a string rerpresented a serialized json.</summary> */
     public abstract string to_json();
+
     /** <summary>Deserializes the given service representing a json into this message.</summary> */
     public abstract BaseAction from_json(string json);
+
+    /** <summary>Returns whether feedback is null, which represents if feedback has been recieved yet.</summary> */
+    public abstract bool has_feedback();
+    
+    /** <summary>Returns whether result is null, which represents if the action has concluded.</summary> */
+    public abstract bool has_result();
 }

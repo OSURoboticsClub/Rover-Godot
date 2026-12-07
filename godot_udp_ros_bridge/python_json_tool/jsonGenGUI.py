@@ -12,7 +12,7 @@ class JsonGenGUI:
         self.proc.process_msgs()
         self.proc.assign_libs_and_count()
 
-        self.dir_path = str(Path(os.getcwd()).parent.parent / "GodotProject" / "ROS2MessageConstructors" / "Cs" )
+        self.dir_path = str(Path(os.getcwd()).parent.parent / "GodotProject" / "ROS2MessageConstructors")
         print(self.dir_path)
 
 
