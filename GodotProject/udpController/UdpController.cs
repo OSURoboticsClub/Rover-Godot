@@ -352,6 +352,8 @@ public partial class UdpController : Node
                 actionName = message.action;
             }
 
+            GD.Print("Sent action", message.to_json());
+
             byte[] data = Encoding.UTF8.GetBytes(message.to_json());
             actionSend.PutPacket(data);
 

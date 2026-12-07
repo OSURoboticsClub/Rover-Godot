@@ -26,7 +26,6 @@ public partial class test : Node
 		};
 		var actionListener = UdpController.inst.PublishActionReq(newAction);
 		actionListener.on_feedback_recieved += (feedback) => {GD.Print("Feedback: ", feedback.to_json());};
-		GD.Print("Sent action", newAction.to_json());
 	}
 
 	// Called every frame. 'delta' is the elapsed time since the previous frame.

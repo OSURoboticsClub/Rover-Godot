@@ -117,3 +117,4 @@ Thumbs.db
 Science_Python_UI/build
 Science_Python_UI/log
 Science_Python_UI/install
+/godot_udp_ros_bridge
