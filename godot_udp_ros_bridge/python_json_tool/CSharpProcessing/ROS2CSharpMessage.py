@@ -10,7 +10,7 @@ class ROS2CSharpMessage(ROS2CSharpBase):
         returnValue += leading_comment + "\n"
         returnValue += record.definition_string()
         returnValue += "\n namespace msg {\n"
-        returnValue += self.generate_json_serializable_class(className + "Message", 
+        returnValue += self.generate_json_serializable_class(className, 
                                                              msgType.MESSAGE, 
                                                              typeValue, 
                                                              [], 
@@ -32,7 +32,7 @@ class ROS2CSharpMessage(ROS2CSharpBase):
 
         if(comment != ""): comment = f"/** <summary>{comment}</summary> */"
 
-        record, _ = CSRecord(className).fromLines(line_data)
+        record, _ = CSRecord(className).fromLines(line_data, [])
 
         jsonClass = self.generate_json_serializable_message(className, msg, record, comment, namespace=namespace.split("."))
     

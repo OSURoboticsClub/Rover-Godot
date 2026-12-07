@@ -118,7 +118,7 @@ class ROS2CSharpBase:
             current_indent = len(line) - len(line.lstrip('\t'))
             
             if current_indent < indent_level:
-                return result, i
+                return result, i, nested
             
             if current_indent > indent_level:
                 i += 1
@@ -145,7 +145,7 @@ class ROS2CSharpBase:
             else:
                 if '[' in data_type:
                     data_type=  f"List<{data_type[:-2]}>"
-                result[data_label] = ((data_type.replace("/", "."), "new()"), comment)
+                result[data_label] = CSVar(data_type.replace("/", "."),data_label, "new()", comment)
                 _, new_idx, nested_data= self.parse_message_structure(
                     lines, i + 1, indent_level + 1
                 )
@@ -248,12 +248,12 @@ class ROS2CSharpBase:
             nameString = "service"
             typeString = "srvType"
             baseClass = "BaseService"
-            if(variables == None): variables = [CSVar("Request","request", "new()"), CSVar("Response","response", "null")]
+            if(variables == None): variables = [CSVar("Request","request", "null"), CSVar("Response","response", "null")]
         else:
             nameString = "action"
             typeString = "actionType"
             baseClass = "BaseAction"
-            if(variables == None): variables = [CSVar("Goal","goal", "new()"), CSVar("Result","result", "null"), CSVar("Feedback","feedback", "null")]
+            if(variables == None): variables = [CSVar("Goal","goal", "null"), CSVar("Result","result", "null"), CSVar("Feedback","feedback", "null")]
 
         classString = ""
         if(leading_comment != ""): classString += leading_comment + "\n"
@@ -277,12 +277,13 @@ class ROS2CSharpBase:
         # Define the to and from json functions
         to_json_function = CSFunction(type="string", 
                                         name="to_json", 
-                                        content="return JsonSerializer.Serialize(this);\n",
+                                        args=[CSVar("JsonSerializerOptions", "options", "null")],
+                                        content="return JsonSerializer.Serialize(this, options??defaultOptions);\n",
                                         override=True)
         from_json_function = CSFunction(type=className, 
                                         name="from_json", 
-                                        args=[CSVar("string","json")], 
-                                        content=f"return JsonSerializer.Deserialize<{className}>(json);\n",
+                                        args=[CSVar("string","json"), CSVar("JsonSerializerOptions", "options", "null")], 
+                                        content=f"return JsonSerializer.Deserialize<{className}>(json, options??defaultOptions);\n",
                                         override=True)
 
         # Add all functions

@@ -26,7 +26,7 @@ public partial class ControllerManager : Node
     public float publishRate = 1f/30f; // 30 hz
 
     bool useChassisPanTilt = false;
-    private ROS2Messages.geometry_msgs.msg.Twist driveMessage = new();
+    private ROS2Messages.geometry_msgs.msg.TwistMessage driveMessage = new();
 
     private ROS2Messages.rover2_control_interface.msg.OdrivePanTiltControlMessage tiltMessage = new();
 

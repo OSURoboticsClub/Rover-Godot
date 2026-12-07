@@ -2,7 +2,7 @@
 disallowedVarCharacters = {"=": "_EQUALS_", "+": "_PLUS_", "-":"_"}
 
 class CSVar():
-    def __init__(self, type: str, name: str, value : str = "null", docs : str = ""):
+    def __init__(self, type: str, name: str, value : str = None, docs : str = ""):
         self.type = type
         self.name = name
         self.value = value
@@ -36,4 +36,6 @@ class CSVar():
     def arguement_string(self):
         """Returns a string that string that represents this varible as an arguement of a function"""
         name = CSVar.legal_name(self.name)
-        return f"{self.type} {name}"
+        returnString = f"{self.type} {name}"
+        if(self.value != None): returnString += f" = {self.value}"
+        return returnString

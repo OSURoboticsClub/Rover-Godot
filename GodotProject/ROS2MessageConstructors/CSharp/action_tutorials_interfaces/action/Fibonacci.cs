@@ -44,19 +44,15 @@ public class Fibonacci : BaseAction {
 	public override string action { get; set; }= "";
 	/** <summary>The type of action you are sending.</summary> */
 	public override string actionType { get; set; }= "action_tutorials_interfaces/action/Fibonacci";
-	public Goal goal { get; set; }= new();
+	public Goal goal { get; set; }= null;
 	public Result result { get; set; }= null;
 	public Feedback feedback { get; set; }= null;
-	public override string to_json() {
-		var options = new JsonSerializerOptions
-		{
-			DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull
-		};
-		return JsonSerializer.Serialize(this, options);
+	public override string to_json(JsonSerializerOptions options = null) {
+		return JsonSerializer.Serialize(this, options??defaultOptions);
 	}
 	
-	public override Fibonacci from_json(string json) {
-		return JsonSerializer.Deserialize<Fibonacci>(json);
+	public override Fibonacci from_json(string json, JsonSerializerOptions options = null) {
+		return JsonSerializer.Deserialize<Fibonacci>(json, options??defaultOptions);
 	}
 	
 	/** <summary>Returns whether feedback is null, which represents if feedback has been recieved yet.</summary> */

@@ -27,7 +27,7 @@ class CSRecord:
     def definition_string(self):
         """Returns a string that represents this record's definition in C#"""
         returnString = f"public record {self.name} () " +"{\n"
-        for i in self.vars:
-            returnString += i.definition_string()
+        for var in self.vars:
+            returnString += var.definition_string()
         return returnString + "}\n"
     

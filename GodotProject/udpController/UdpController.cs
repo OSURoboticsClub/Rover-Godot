@@ -27,11 +27,9 @@ public partial class UdpController : Node
     private PacketPeerUdp actionSend = new PacketPeerUdp();
     private PacketPeerUdp actionReceive = new PacketPeerUdp();
 
-    private Dictionary<string, JObject> latestMessages         = new Dictionary<string, JObject>();
+    private Dictionary<string, IROS2MessageSubscriber> subscriptionListeners = new Dictionary<string, IROS2MessageSubscriber>();
     private Dictionary<string, IROS2ServiceCall> serviceListeners = new Dictionary<string, IROS2ServiceCall>();
     private Dictionary<string, IROS2ActionCall> actionListeners = new Dictionary<string, IROS2ActionCall>();
-
-    private Dictionary<string, JObject> latestActionResponses  = new Dictionary<string, JObject>();
 
     [ExportCategory("UDP Configuration")]
     [Export] string serverIP = "127.0.0.1";
@@ -133,7 +131,7 @@ public partial class UdpController : Node
                 {
                     if(showDebugLogs)
                         GD.Print($"Received new data for subscription to topic {topic}");
-                    latestMessages[topic] = message;
+                    subscriptionListeners[topic].add_message(jsonString);
                 }
             }
             catch(System.Exception e)
@@ -154,6 +152,8 @@ public partial class UdpController : Node
                 
                 if(showDebugLogs)
                     GD.Print($"Updated response for service {message.service}");
+                    GD.Print($"Service Respose: ", jsonString);
+
                 serviceListeners[message.service].addResponse(jsonString);
                 serviceListeners.Remove(message.service);
                 
@@ -179,8 +179,10 @@ public partial class UdpController : Node
                 {
                     if(showDebugLogs)
                         GD.Print($"Updated response for action {actionName}");
-                    latestActionResponses[actionName] = message;
-                    actionListeners[actionName].add_update(jsonString);
+                    if (actionListeners[actionName].add_update(jsonString))
+                    {
+                        actionListeners.Remove(actionName);
+                    }
                 }
             }
             catch(System.Exception e)
@@ -211,28 +213,45 @@ public partial class UdpController : Node
      * @param topic the topic to subscribe to
      * @param msgType a ROS interface string describing the type of data that will be received
      */
-    public void ConfigureSubscription(string topic, string msgType)
-    {
+    public ROS2MessageSubscriber<T> ConfigureSubscription<T>(string topic, string msgType="") where T : BaseMessage, new()
+    {  
+        if(string.IsNullOrEmpty(msgType)) msgType = new T().msgType;
         string message = topic + ";" + msgType;
 
         if(subscriptionSend == null)
         {
             GD.PrintErr($"Connection for configuring subscriptions not established");
-            return;
+            return null;
         }
 
         try
         {
+            if(subscriptionListeners.ContainsKey(topic))
+            {
+                return (ROS2MessageSubscriber<T>) subscriptionListeners[topic];
+            }
+
             byte[] data = Encoding.UTF8.GetBytes(message);
             subscriptionSend.PutPacket(data);
+            GD.Print(message);
+
+            var newSubscriber = new ROS2MessageSubscriber<T>(new T())
+            {
+                last_update_timestamp = Time.GetTicksMsec()
+            };
+            GD.Print(newSubscriber.message.msgType);
+            subscriptionListeners[topic] = newSubscriber;
+
             
             if(showDebugLogs)
                 GD.Print($"Configured subscription for {topic}");
+            return newSubscriber;
         }
         catch(System.Exception e)
         {
             GD.PrintErr($"Failed to configure subscription for {topic}: {e.Message}");
         }
+        return null;
     }
 
     /**
@@ -360,7 +379,7 @@ public partial class UdpController : Node
             if(showDebugLogs)
                 GD.Print($"Made action request for {actionName}");
 
-            call.sentTimestamp = Time.GetTicksMsec();
+            call.last_update_timestamp = Time.GetTicksMsec();
             call.resolved = false;
             if(serviceListeners.ContainsKey(actionName)) serviceListeners[actionName].timeout();
             actionListeners[actionName] = call;
@@ -372,30 +391,6 @@ public partial class UdpController : Node
             GD.PrintErr($"Failed to make action request: {e.Message}");
         }
         return null;
-    }
-
-    /**
-     * Gets the latest message for a ROS topic
-     *
-     * @param topic the ROS topic
-     * @return a JObject representing the latest message if any have been recieved, or an empty JObject otherwise
-     */
-    public JObject GetLatestMessage(string topic)
-    {
-        latestMessages.TryGetValue(topic, out JObject msg);
-        return msg;
-    }
-
-    /**
-     * Gets the latest feedback or results for a ROS action
-     *
-     * @param actionName the name of the action
-     * @return a JObject representing the latest feedback or result if either have been recieved, or an empty JObject otherwise
-     */
-    public JObject GetLatestActionResponse(string actionName)
-    {
-        latestActionResponses.TryGetValue(actionName, out JObject msg);
-        return msg;
     }
 
     public void _Exit_Tree()
