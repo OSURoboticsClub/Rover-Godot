@@ -198,7 +198,7 @@ public partial class UdpController : Node
                 serviceListeners.Remove(serviceKey);
                 continue;
             }
-            if(Time.GetTicksMsec() - serviceCall.sentTimestamp > serviceCallTimeout * 1000)
+            if(Time.GetTicksMsec() - serviceCall.sent_timestamp > serviceCallTimeout * 1000)
             {
                 serviceCall.timeout();
                 serviceListeners.Remove(serviceKey);
@@ -308,7 +308,7 @@ public partial class UdpController : Node
             if(showDebugLogs)
                 GD.Print($"Made service request for {serviceKey} (will wait for response)");
             
-            call.sentTimestamp = Time.GetTicksMsec();
+            call.sent_timestamp = Time.GetTicksMsec();
             call.resolved = false;
             if(serviceListeners.ContainsKey(serviceKey)) serviceListeners[serviceKey].timeout();
             serviceListeners[serviceKey] = call;

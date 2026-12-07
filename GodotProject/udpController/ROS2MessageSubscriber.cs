@@ -24,7 +24,6 @@ public partial class ROS2MessageSubscriber<T> : IROS2MessageSubscriber where T :
 		this.message = message;
 	}
 	
-	/** <summary> Deserializes the message and sends a signal </summary> */
 	public void add_message(string new_message)
 	{
 		message = JsonSerializer.Deserialize<T>(new_message);

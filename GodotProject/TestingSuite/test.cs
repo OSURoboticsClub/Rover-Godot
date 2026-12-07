@@ -39,9 +39,6 @@ public partial class test : Node
 			{
 				order = 20
 			},
-			// feedbaActionck = new(),
-			// result = new()
-			
 		};
 		var actionListener = UdpController.inst.PublishActionReq(newAction);
 		actionListener.on_feedback_recieved += (action) => {

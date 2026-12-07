@@ -7,18 +7,12 @@ using System.Text.Json;
 public interface IROS2ActionCall
 {
 	public ulong last_update_timestamp {get; set;}
-	/// <summary>
-	/// Whether the service call has either recieved a response or timed out.
-	/// </summary>
+	/** <summary>Whether the action call has either recieved a response or timed out. </summary> */
 	public bool resolved {get; set;}
 	
-	/// <summary>
-	/// Calls the response_recieved with timeout = true, and response = null
-	/// </summary>
+	/** <summary>Calls the response_recieved with timeout = true, and response = null</summary> */
 	public void timeout();
-	/// <summary>
-	/// Adds the given feedback/result, returns true if the action is complete
-	/// </summary>
+	/**<summary>Adds the given feedback/result, returns true if the action is complete</summary>*/
 	public bool add_update(string response);
 }
 
@@ -43,14 +37,11 @@ public partial class ROS2ActionCall<T> : IROS2ActionCall where T : BaseAction
 	{
 		this.action = action;
 	}
-	/** <summary> Calls the response_recieved with timeout = true, and response = null </summary> */
 	public void timeout()
 	{
 		on_result_recieved?.Invoke(null, true);
 		resolved = true;
 	}
-	/** <summary> Calls the response_recieved with timeout = false, and response = response </summary>
-	* <returns> Whether this update contains the response. </returns> */
 	public bool add_update(string response)
 	{
 		action = JsonSerializer.Deserialize<T>(response);
