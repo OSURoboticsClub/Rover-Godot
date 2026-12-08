@@ -66,4 +66,8 @@ public partial class ROS2ActionCall<T> : IROS2ActionCall where T : BaseAction
 		on_feedback_recieved?.Invoke(action);
 		return false;
 	}
+	public void cancel()
+	{
+		UdpController.inst.CancelAction(action.action);
+	}
 }
