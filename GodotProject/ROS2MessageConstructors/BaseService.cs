@@ -4,18 +4,18 @@ using System.Text.Json.Serialization;
 
 namespace ROS2Messages;
 
-/** <summary>An abstract class containing variables and function common to all services.</summary> */
+/** An abstract class containing variables and function common to all services. */
 public abstract class BaseService {
     public static JsonSerializerOptions defaultOptions = new JsonSerializerOptions{DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull};
-    /** <summary>The path to the service you are sending to.</summary> */
+    /** The path to the service you are sending to. */
     public abstract string service {get; set; }
-    /** <summary>The type of service you are sending.</summary> */
+    /** The type of service you are sending. */
     public abstract string srvType {get; set; }
-    /** <summary>Converts the service into a string rerpresented a serialized json.</summary> */
+    /** Converts the service into a string rerpresented a serialized json. */
     public abstract string to_json(JsonSerializerOptions options = null);
-    /** <summary>Deserializes the given string representing a json into this service.</summary> */
+    /** Deserializes the given string representing a json into this service. */
     public abstract BaseService from_json(string json, JsonSerializerOptions options = null);
-    /** <summary>Sends self via the UDPController without waiting for a response.</summary> */
+    /** Sends self via the UDPController without waiting for a response. */
     public void send_request()
     {
         UdpController.inst.SendClientReq(this);

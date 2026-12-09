@@ -4,25 +4,25 @@ using System.Text.Json.Serialization;
 
 namespace ROS2Messages;
 
-/** <summary>An abstract class containing variables and function common to all actions.</summary> */
+/** An abstract class containing variables and function common to all actions. */
 public abstract class BaseAction
 { 
     public static JsonSerializerOptions defaultOptions = new JsonSerializerOptions{DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull};
-    /** <summary>The path to the action you are sending to.</summary> */
+    /** The path to the action you are sending to. */
     public abstract string action {get; set; }
     
-    /** <summary>The type of action you are sending.</summary> */
+    /** The type of action you are sending. */
     public abstract string actionType {get; set; }
 
-    /** <summary>Converts the action into a string rerpresented a serialized json.</summary> */
+    /** Converts the action into a string rerpresented a serialized json. */
     public abstract string to_json(JsonSerializerOptions options = null);
 
-    /** <summary>Deserializes the given service representing a json into this message.</summary> */
+    /** Deserializes the given service representing a json into this message. */
     public abstract BaseAction from_json(string json, JsonSerializerOptions options = null);
 
-    /** <summary>Returns whether feedback is null, which represents if feedback has been recieved yet.</summary> */
+    /** Returns whether feedback is null, which represents if feedback has been recieved yet. */
     public abstract bool has_feedback();
     
-    /** <summary>Returns whether result is null, which represents if the action has concluded.</summary> */
+    /** Returns whether result is null, which represents if the action has concluded. */
     public abstract bool has_result();
 }
