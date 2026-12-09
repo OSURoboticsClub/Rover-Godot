@@ -22,31 +22,31 @@ using Godot.Collections;
 using System.Linq;
 
 namespace ROS2Messages.rover2_control_interface{
-	
-	public record GripperControlMessage () {
-		public short target { get; set; }= 0;
-		public bool should_home { get; set; }= false;
-		public bool toggle_light { get; set; }= false;
-		public bool toggle_laser { get; set; }= false;
-	}
-	
-	 namespace msg {
-		public class GripperControlMessage : BaseMessage {
-			
-			/** <summary>The path to the topic you are sending to.</summary> */
-			public override string topic { get; set; }= "";
-			/** <summary>The type of topic you are sending.</summary> */
-			public override string msgType { get; set; }= "rover2_control_interface/msg/GripperControlMessage";
-			public rover2_control_interface.GripperControlMessage data { get; set; }= new();
-			public override string to_json(JsonSerializerOptions options = null) {
-				return JsonSerializer.Serialize(this, options??defaultOptions);
-			}
-			
-			public override GripperControlMessage from_json(string json, JsonSerializerOptions options = null) {
-				return JsonSerializer.Deserialize<GripperControlMessage>(json, options??defaultOptions);
-			}
-		}
-	}
+    
+    public record GripperControlMessage () {
+        public short target { get; set; }= 0;
+        public bool should_home { get; set; }= false;
+        public bool toggle_light { get; set; }= false;
+        public bool toggle_laser { get; set; }= false;
+    }
+    
+     namespace msg {
+        public class GripperControlMessage : BaseMessage {
+            
+            /** The path to the topic you are sending to. */
+            public override string topic { get; set; }= "";
+            /** The type of topic you are sending. */
+            public override string msgType { get; set; }= "rover2_control_interface/msg/GripperControlMessage";
+            public rover2_control_interface.GripperControlMessage data { get; set; }= new();
+            public override string to_json(JsonSerializerOptions options = null) {
+                return JsonSerializer.Serialize(this, options??defaultOptions);
+            }
+            
+            public override GripperControlMessage from_json(string json, JsonSerializerOptions options = null) {
+                return JsonSerializer.Deserialize<GripperControlMessage>(json, options??defaultOptions);
+            }
+        }
+    }
 }
 
 

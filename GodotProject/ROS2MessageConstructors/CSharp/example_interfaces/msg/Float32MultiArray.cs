@@ -27,32 +27,34 @@ using Godot.Collections;
 using System.Linq;
 
 namespace ROS2Messages.example_interfaces{
-	/** <summary>This is an example of using complex datatypes. It is not recommended to use directly. To use a similar datastruct please define a custom message with appropriate semantic meaning. Please look at the MultiArrayLayout message definition for documentation on all multiarrays. </summary> */
-	public record Float32MultiArray () {
-		/** <summary>specification of data layout</summary> */
-		public MultiArrayLayout layout { get; set; }= new();
-		/** <summary>array of data</summary> */
-		public List<float> data { get; set; }= new();
-	}
-	
-	 namespace msg {
-		/** <summary>This is an example of using complex datatypes. It is not recommended to use directly. To use a similar datastruct please define a custom message with appropriate semantic meaning. Please look at the MultiArrayLayout message definition for documentation on all multiarrays. </summary> */
-		public class Float32MultiArray : BaseMessage {
-			
-			/** <summary>The path to the topic you are sending to.</summary> */
-			public override string topic { get; set; }= "";
-			/** <summary>The type of topic you are sending.</summary> */
-			public override string msgType { get; set; }= "example_interfaces/msg/Float32MultiArray";
-			public example_interfaces.Float32MultiArray data { get; set; }= new();
-			public override string to_json(JsonSerializerOptions options = null) {
-				return JsonSerializer.Serialize(this, options??defaultOptions);
-			}
-			
-			public override Float32MultiArray from_json(string json, JsonSerializerOptions options = null) {
-				return JsonSerializer.Deserialize<Float32MultiArray>(json, options??defaultOptions);
-			}
-		}
-	}
+    /** This is an example of using complex datatypes. It is not recommended to use directly. To use a similar datastruct please define a custom message with appropriate semantic meaning. Please look at the MultiArrayLayout message definition for documentation on all multiarrays. */
+    
+    public record Float32MultiArray () {
+        /** specification of data layout */
+        public MultiArrayLayout layout { get; set; }= new();
+        /** array of data */
+        public List<float> data { get; set; }= new();
+    }
+    
+     namespace msg {
+        /** This is an example of using complex datatypes. It is not recommended to use directly. To use a similar datastruct please define a custom message with appropriate semantic meaning. Please look at the MultiArrayLayout message definition for documentation on all multiarrays. */
+        
+        public class Float32MultiArray : BaseMessage {
+            
+            /** The path to the topic you are sending to. */
+            public override string topic { get; set; }= "";
+            /** The type of topic you are sending. */
+            public override string msgType { get; set; }= "example_interfaces/msg/Float32MultiArray";
+            public example_interfaces.Float32MultiArray data { get; set; }= new();
+            public override string to_json(JsonSerializerOptions options = null) {
+                return JsonSerializer.Serialize(this, options??defaultOptions);
+            }
+            
+            public override Float32MultiArray from_json(string json, JsonSerializerOptions options = null) {
+                return JsonSerializer.Deserialize<Float32MultiArray>(json, options??defaultOptions);
+            }
+        }
+    }
 }
 
 

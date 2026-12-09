@@ -19,30 +19,32 @@ using Godot.Collections;
 using System.Linq;
 
 namespace ROS2Messages.sensor_msgs{
-	/** <summary>This message is a submessage of MultiEchoLaserScan and is not intended to be used separately. </summary> */
-	public record LaserEcho () {
-		/** <summary>Multiple values of ranges or intensities.</summary> */
-		public List<float> echoes { get; set; }= new();
-	}
-	
-	 namespace msg {
-		/** <summary>This message is a submessage of MultiEchoLaserScan and is not intended to be used separately. </summary> */
-		public class LaserEcho : BaseMessage {
-			
-			/** <summary>The path to the topic you are sending to.</summary> */
-			public override string topic { get; set; }= "";
-			/** <summary>The type of topic you are sending.</summary> */
-			public override string msgType { get; set; }= "sensor_msgs/msg/LaserEcho";
-			public sensor_msgs.LaserEcho data { get; set; }= new();
-			public override string to_json(JsonSerializerOptions options = null) {
-				return JsonSerializer.Serialize(this, options??defaultOptions);
-			}
-			
-			public override LaserEcho from_json(string json, JsonSerializerOptions options = null) {
-				return JsonSerializer.Deserialize<LaserEcho>(json, options??defaultOptions);
-			}
-		}
-	}
+    /** This message is a submessage of MultiEchoLaserScan and is not intended to be used separately. */
+    
+    public record LaserEcho () {
+        /** Multiple values of ranges or intensities. */
+        public List<float> echoes { get; set; }= new();
+    }
+    
+     namespace msg {
+        /** This message is a submessage of MultiEchoLaserScan and is not intended to be used separately. */
+        
+        public class LaserEcho : BaseMessage {
+            
+            /** The path to the topic you are sending to. */
+            public override string topic { get; set; }= "";
+            /** The type of topic you are sending. */
+            public override string msgType { get; set; }= "sensor_msgs/msg/LaserEcho";
+            public sensor_msgs.LaserEcho data { get; set; }= new();
+            public override string to_json(JsonSerializerOptions options = null) {
+                return JsonSerializer.Serialize(this, options??defaultOptions);
+            }
+            
+            public override LaserEcho from_json(string json, JsonSerializerOptions options = null) {
+                return JsonSerializer.Deserialize<LaserEcho>(json, options??defaultOptions);
+            }
+        }
+    }
 }
 
 

@@ -1,8 +1,8 @@
 def createComment(string :str):
     if(string == ""): return ""
-    # return f"/** {string.strip()} */"
+    return f"/** {string.strip()} */\n"
     # if we go back to xml:
-    return f"/// <summary> {string} </summary>\n"
+    # return f"/// <summary> {string} </summary>\n"
 
 
 from CSharpProcessing.CSComponenets.CSVariable import CSVar

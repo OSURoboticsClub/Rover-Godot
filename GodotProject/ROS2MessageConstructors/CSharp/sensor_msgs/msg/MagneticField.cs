@@ -31,34 +31,36 @@ using Godot.Collections;
 using System.Linq;
 
 namespace ROS2Messages.sensor_msgs{
-	/** <summary>Measurement of the Magnetic Field vector at a specific location.  If the covariance of the measurement is known, it should be filled in. If all you know is the variance of each measurement, e.g. from the datasheet, just put those along the diagonal. A covariance matrix of all zeros will be interpreted as "covariance unknown", and to use the data a covariance will have to be assumed or gotten from some other source. </summary> */
-	public record MagneticField () {
-		/** <summary>timestamp is the time the</summary> */
-		public std_msgs.Header header { get; set; }= new();
-		/** <summary>x, y, and z components of the</summary> */
-		public geometry_msgs.Vector3 magnetic_field { get; set; }= new();
-		/** <summary>Row major about x, y, z axes</summary> */
-		public List<double> magnetic_field_covariance { get; set; }= new();
-	}
-	
-	 namespace msg {
-		/** <summary>Measurement of the Magnetic Field vector at a specific location.  If the covariance of the measurement is known, it should be filled in. If all you know is the variance of each measurement, e.g. from the datasheet, just put those along the diagonal. A covariance matrix of all zeros will be interpreted as "covariance unknown", and to use the data a covariance will have to be assumed or gotten from some other source. </summary> */
-		public class MagneticField : BaseMessage {
-			
-			/** <summary>The path to the topic you are sending to.</summary> */
-			public override string topic { get; set; }= "";
-			/** <summary>The type of topic you are sending.</summary> */
-			public override string msgType { get; set; }= "sensor_msgs/msg/MagneticField";
-			public sensor_msgs.MagneticField data { get; set; }= new();
-			public override string to_json(JsonSerializerOptions options = null) {
-				return JsonSerializer.Serialize(this, options??defaultOptions);
-			}
-			
-			public override MagneticField from_json(string json, JsonSerializerOptions options = null) {
-				return JsonSerializer.Deserialize<MagneticField>(json, options??defaultOptions);
-			}
-		}
-	}
+    /** Measurement of the Magnetic Field vector at a specific location.  If the covariance of the measurement is known, it should be filled in. If all you know is the variance of each measurement, e.g. from the datasheet, just put those along the diagonal. A covariance matrix of all zeros will be interpreted as "covariance unknown", and to use the data a covariance will have to be assumed or gotten from some other source. */
+    
+    public record MagneticField () {
+        /** timestamp is the time the */
+        public std_msgs.Header header { get; set; }= new();
+        /** x, y, and z components of the */
+        public geometry_msgs.Vector3 magnetic_field { get; set; }= new();
+        /** Row major about x, y, z axes */
+        public List<double> magnetic_field_covariance { get; set; }= new();
+    }
+    
+     namespace msg {
+        /** Measurement of the Magnetic Field vector at a specific location.  If the covariance of the measurement is known, it should be filled in. If all you know is the variance of each measurement, e.g. from the datasheet, just put those along the diagonal. A covariance matrix of all zeros will be interpreted as "covariance unknown", and to use the data a covariance will have to be assumed or gotten from some other source. */
+        
+        public class MagneticField : BaseMessage {
+            
+            /** The path to the topic you are sending to. */
+            public override string topic { get; set; }= "";
+            /** The type of topic you are sending. */
+            public override string msgType { get; set; }= "sensor_msgs/msg/MagneticField";
+            public sensor_msgs.MagneticField data { get; set; }= new();
+            public override string to_json(JsonSerializerOptions options = null) {
+                return JsonSerializer.Serialize(this, options??defaultOptions);
+            }
+            
+            public override MagneticField from_json(string json, JsonSerializerOptions options = null) {
+                return JsonSerializer.Deserialize<MagneticField>(json, options??defaultOptions);
+            }
+        }
+    }
 }
 
 

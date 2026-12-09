@@ -29,30 +29,32 @@ using Godot.Collections;
 using System.Linq;
 
 namespace ROS2Messages.geometry_msgs{
-	/** <summary>A representation of pose in free space, composed of position and orientation. </summary> */
-	public record Pose () {
-		public Point position { get; set; }= new();
-		public Quaternion orientation { get; set; }= new();
-	}
-	
-	 namespace msg {
-		/** <summary>A representation of pose in free space, composed of position and orientation. </summary> */
-		public class PoseMessage : BaseMessage {
-			
-			/** <summary>The path to the topic you are sending to.</summary> */
-			public override string topic { get; set; }= "";
-			/** <summary>The type of topic you are sending.</summary> */
-			public override string msgType { get; set; }= "geometry_msgs/msg/Pose";
-			public geometry_msgs.Pose data { get; set; }= new();
-			public override string to_json(JsonSerializerOptions options = null) {
-				return JsonSerializer.Serialize(this, options??defaultOptions);
-			}
-			
-			public override PoseMessage from_json(string json, JsonSerializerOptions options = null) {
-				return JsonSerializer.Deserialize<PoseMessage>(json, options??defaultOptions);
-			}
-		}
-	}
+    /** A representation of pose in free space, composed of position and orientation. */
+    
+    public record Pose () {
+        public Point position { get; set; }= new();
+        public Quaternion orientation { get; set; }= new();
+    }
+    
+     namespace msg {
+        /** A representation of pose in free space, composed of position and orientation. */
+        
+        public class Pose : BaseMessage {
+            
+            /** The path to the topic you are sending to. */
+            public override string topic { get; set; }= "";
+            /** The type of topic you are sending. */
+            public override string msgType { get; set; }= "geometry_msgs/msg/Pose";
+            public geometry_msgs.Pose data { get; set; }= new();
+            public override string to_json(JsonSerializerOptions options = null) {
+                return JsonSerializer.Serialize(this, options??defaultOptions);
+            }
+            
+            public override Pose from_json(string json, JsonSerializerOptions options = null) {
+                return JsonSerializer.Deserialize<Pose>(json, options??defaultOptions);
+            }
+        }
+    }
 }
 
 

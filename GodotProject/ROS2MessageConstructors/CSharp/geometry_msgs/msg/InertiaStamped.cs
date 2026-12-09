@@ -39,30 +39,32 @@ using Godot.Collections;
 using System.Linq;
 
 namespace ROS2Messages.geometry_msgs{
-	/** <summary>An Inertia with a time stamp and reference frame. </summary> */
-	public record InertiaStamped () {
-		public std_msgs.Header header { get; set; }= new();
-		public Inertia inertia { get; set; }= new();
-	}
-	
-	 namespace msg {
-		/** <summary>An Inertia with a time stamp and reference frame. </summary> */
-		public class InertiaStampedMessage : BaseMessage {
-			
-			/** <summary>The path to the topic you are sending to.</summary> */
-			public override string topic { get; set; }= "";
-			/** <summary>The type of topic you are sending.</summary> */
-			public override string msgType { get; set; }= "geometry_msgs/msg/InertiaStamped";
-			public geometry_msgs.InertiaStamped data { get; set; }= new();
-			public override string to_json(JsonSerializerOptions options = null) {
-				return JsonSerializer.Serialize(this, options??defaultOptions);
-			}
-			
-			public override InertiaStampedMessage from_json(string json, JsonSerializerOptions options = null) {
-				return JsonSerializer.Deserialize<InertiaStampedMessage>(json, options??defaultOptions);
-			}
-		}
-	}
+    /** An Inertia with a time stamp and reference frame. */
+    
+    public record InertiaStamped () {
+        public std_msgs.Header header { get; set; }= new();
+        public Inertia inertia { get; set; }= new();
+    }
+    
+     namespace msg {
+        /** An Inertia with a time stamp and reference frame. */
+        
+        public class InertiaStamped : BaseMessage {
+            
+            /** The path to the topic you are sending to. */
+            public override string topic { get; set; }= "";
+            /** The type of topic you are sending. */
+            public override string msgType { get; set; }= "geometry_msgs/msg/InertiaStamped";
+            public geometry_msgs.InertiaStamped data { get; set; }= new();
+            public override string to_json(JsonSerializerOptions options = null) {
+                return JsonSerializer.Serialize(this, options??defaultOptions);
+            }
+            
+            public override InertiaStamped from_json(string json, JsonSerializerOptions options = null) {
+                return JsonSerializer.Deserialize<InertiaStamped>(json, options??defaultOptions);
+            }
+        }
+    }
 }
 
 

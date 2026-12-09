@@ -24,34 +24,35 @@ using System.Linq;
 
 namespace ROS2Messages.example_interfaces.srv;
 
-/** <summary>This is an example of a service to set a boolean value. This can be used for testing but a semantically meaningful one should be created to be built upon. </summary> */
+/** This is an example of a service to set a boolean value. This can be used for testing but a semantically meaningful one should be created to be built upon. */
+
 public class SetBool : BaseService {
-	public record Request () {
-		/** <summary>e.g. for hardware enabling / disabling</summary> */
-		public bool data { get; set; }= false;
-	}
-	
-	public record Response () {
-		/** <summary>indicate successful run of triggered service</summary> */
-		public bool success { get; set; }= false;
-		/** <summary>informational, e.g. for error messages</summary> */
-		public string message { get; set; }= "";
-	}
-	
-	
-	/** <summary>The path to the service you are sending to.</summary> */
-	public override string service { get; set; }= "";
-	/** <summary>The type of service you are sending.</summary> */
-	public override string srvType { get; set; }= "example_interfaces/srv/SetBool";
-	public Request request { get; set; }= null;
-	public Response response { get; set; }= null;
-	public override string to_json(JsonSerializerOptions options = null) {
-		return JsonSerializer.Serialize(this, options??defaultOptions);
-	}
-	
-	public override SetBool from_json(string json, JsonSerializerOptions options = null) {
-		return JsonSerializer.Deserialize<SetBool>(json, options??defaultOptions);
-	}
+    public record Request () {
+        /** e.g. for hardware enabling / disabling */
+        public bool data { get; set; }= false;
+    }
+    
+    public record Response () {
+        /** indicate successful run of triggered service */
+        public bool success { get; set; }= false;
+        /** informational, e.g. for error messages */
+        public string message { get; set; }= "";
+    }
+    
+    
+    /** The path to the service you are sending to. */
+    public override string service { get; set; }= "";
+    /** The type of service you are sending. */
+    public override string srvType { get; set; }= "example_interfaces/srv/SetBool";
+    public Request request { get; set; }= null;
+    public Response response { get; set; }= null;
+    public override string to_json(JsonSerializerOptions options = null) {
+        return JsonSerializer.Serialize(this, options??defaultOptions);
+    }
+    
+    public override SetBool from_json(string json, JsonSerializerOptions options = null) {
+        return JsonSerializer.Deserialize<SetBool>(json, options??defaultOptions);
+    }
 }
 
 

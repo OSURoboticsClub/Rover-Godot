@@ -27,32 +27,34 @@ using Godot.Collections;
 using System.Linq;
 
 namespace ROS2Messages.std_msgs{
-	/** <summary>This was originally provided as an example message. It is deprecated as of Foxy It is recommended to create your own semantically meaningful message. However if you would like to continue using this please use the equivalent in example_msgs. Please look at the MultiArrayLayout message definition for documentation on all multiarrays. </summary> */
-	public record Int16MultiArray () {
-		/** <summary>specification of data layout</summary> */
-		public MultiArrayLayout layout { get; set; }= new();
-		/** <summary>array of data</summary> */
-		public List<short> data { get; set; }= new();
-	}
-	
-	 namespace msg {
-		/** <summary>This was originally provided as an example message. It is deprecated as of Foxy It is recommended to create your own semantically meaningful message. However if you would like to continue using this please use the equivalent in example_msgs. Please look at the MultiArrayLayout message definition for documentation on all multiarrays. </summary> */
-		public class Int16MultiArray : BaseMessage {
-			
-			/** <summary>The path to the topic you are sending to.</summary> */
-			public override string topic { get; set; }= "";
-			/** <summary>The type of topic you are sending.</summary> */
-			public override string msgType { get; set; }= "std_msgs/msg/Int16MultiArray";
-			public std_msgs.Int16MultiArray data { get; set; }= new();
-			public override string to_json(JsonSerializerOptions options = null) {
-				return JsonSerializer.Serialize(this, options??defaultOptions);
-			}
-			
-			public override Int16MultiArray from_json(string json, JsonSerializerOptions options = null) {
-				return JsonSerializer.Deserialize<Int16MultiArray>(json, options??defaultOptions);
-			}
-		}
-	}
+    /** This was originally provided as an example message. It is deprecated as of Foxy It is recommended to create your own semantically meaningful message. However if you would like to continue using this please use the equivalent in example_msgs. Please look at the MultiArrayLayout message definition for documentation on all multiarrays. */
+    
+    public record Int16MultiArray () {
+        /** specification of data layout */
+        public MultiArrayLayout layout { get; set; }= new();
+        /** array of data */
+        public List<short> data { get; set; }= new();
+    }
+    
+     namespace msg {
+        /** This was originally provided as an example message. It is deprecated as of Foxy It is recommended to create your own semantically meaningful message. However if you would like to continue using this please use the equivalent in example_msgs. Please look at the MultiArrayLayout message definition for documentation on all multiarrays. */
+        
+        public class Int16MultiArray : BaseMessage {
+            
+            /** The path to the topic you are sending to. */
+            public override string topic { get; set; }= "";
+            /** The type of topic you are sending. */
+            public override string msgType { get; set; }= "std_msgs/msg/Int16MultiArray";
+            public std_msgs.Int16MultiArray data { get; set; }= new();
+            public override string to_json(JsonSerializerOptions options = null) {
+                return JsonSerializer.Serialize(this, options??defaultOptions);
+            }
+            
+            public override Int16MultiArray from_json(string json, JsonSerializerOptions options = null) {
+                return JsonSerializer.Deserialize<Int16MultiArray>(json, options??defaultOptions);
+            }
+        }
+    }
 }
 
 

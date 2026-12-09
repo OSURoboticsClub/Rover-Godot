@@ -30,34 +30,36 @@ using Godot.Collections;
 using System.Linq;
 
 namespace ROS2Messages.sensor_msgs{
-	/** <summary>Measurement from an external time source not actively synchronized with the system clock. </summary> */
-	public record TimeReference () {
-		/** <summary>stamp is system time for which measurement was valid</summary> */
-		public std_msgs.Header header { get; set; }= new();
-		/** <summary>corresponding time from this external source</summary> */
-		public builtin_interfaces.Time time_ref { get; set; }= new();
-		/** <summary>(optional) name of time source</summary> */
-		public string source { get; set; }= "";
-	}
-	
-	 namespace msg {
-		/** <summary>Measurement from an external time source not actively synchronized with the system clock. </summary> */
-		public class TimeReference : BaseMessage {
-			
-			/** <summary>The path to the topic you are sending to.</summary> */
-			public override string topic { get; set; }= "";
-			/** <summary>The type of topic you are sending.</summary> */
-			public override string msgType { get; set; }= "sensor_msgs/msg/TimeReference";
-			public sensor_msgs.TimeReference data { get; set; }= new();
-			public override string to_json(JsonSerializerOptions options = null) {
-				return JsonSerializer.Serialize(this, options??defaultOptions);
-			}
-			
-			public override TimeReference from_json(string json, JsonSerializerOptions options = null) {
-				return JsonSerializer.Deserialize<TimeReference>(json, options??defaultOptions);
-			}
-		}
-	}
+    /** Measurement from an external time source not actively synchronized with the system clock. */
+    
+    public record TimeReference () {
+        /** stamp is system time for which measurement was valid */
+        public std_msgs.Header header { get; set; }= new();
+        /** corresponding time from this external source */
+        public builtin_interfaces.Time time_ref { get; set; }= new();
+        /** (optional) name of time source */
+        public string source { get; set; }= "";
+    }
+    
+     namespace msg {
+        /** Measurement from an external time source not actively synchronized with the system clock. */
+        
+        public class TimeReference : BaseMessage {
+            
+            /** The path to the topic you are sending to. */
+            public override string topic { get; set; }= "";
+            /** The type of topic you are sending. */
+            public override string msgType { get; set; }= "sensor_msgs/msg/TimeReference";
+            public sensor_msgs.TimeReference data { get; set; }= new();
+            public override string to_json(JsonSerializerOptions options = null) {
+                return JsonSerializer.Serialize(this, options??defaultOptions);
+            }
+            
+            public override TimeReference from_json(string json, JsonSerializerOptions options = null) {
+                return JsonSerializer.Deserialize<TimeReference>(json, options??defaultOptions);
+            }
+        }
+    }
 }
 
 

@@ -46,42 +46,44 @@ using Godot.Collections;
 using System.Linq;
 
 namespace ROS2Messages.sensor_msgs{
-	/** <summary>This message holds a collection of N-dimensional points, which may contain additional information such as normals, intensity, etc. The point data is stored as a binary blob, its layout described by the contents of the "fields" array.  The point cloud data may be organized 2d (image-like) or 1d (unordered). Point clouds organized as 2d images may be produced by camera depth sensors such as stereo or time-of-flight. Time of sensor data acquisition, and the coordinate frame ID (for 3d points). 2D structure of the point cloud. If the cloud is unordered, height is 1 and width is the length of the point cloud. Describes the channels and their layout in the binary data blob. </summary> */
-	public record PointCloud2 () {
-		public std_msgs.Header header { get; set; }= new();
-		public uint height { get; set; }= 0;
-		public uint width { get; set; }= 0;
-		public List<PointField> fields { get; set; }= new();
-		/** <summary>Is this data bigendian?</summary> */
-		public bool is_bigendian { get; set; }= false;
-		/** <summary>Length of a point in bytes</summary> */
-		public uint point_step { get; set; }= 0;
-		/** <summary>Length of a row in bytes</summary> */
-		public uint row_step { get; set; }= 0;
-		/** <summary>Actual point data, size is (row_step*height)</summary> */
-		public List<byte> data { get; set; }= new();
-		/** <summary>True if there are no invalid points</summary> */
-		public bool is_dense { get; set; }= false;
-	}
-	
-	 namespace msg {
-		/** <summary>This message holds a collection of N-dimensional points, which may contain additional information such as normals, intensity, etc. The point data is stored as a binary blob, its layout described by the contents of the "fields" array.  The point cloud data may be organized 2d (image-like) or 1d (unordered). Point clouds organized as 2d images may be produced by camera depth sensors such as stereo or time-of-flight. Time of sensor data acquisition, and the coordinate frame ID (for 3d points). 2D structure of the point cloud. If the cloud is unordered, height is 1 and width is the length of the point cloud. Describes the channels and their layout in the binary data blob. </summary> */
-		public class PointCloud2 : BaseMessage {
-			
-			/** <summary>The path to the topic you are sending to.</summary> */
-			public override string topic { get; set; }= "";
-			/** <summary>The type of topic you are sending.</summary> */
-			public override string msgType { get; set; }= "sensor_msgs/msg/PointCloud2";
-			public sensor_msgs.PointCloud2 data { get; set; }= new();
-			public override string to_json(JsonSerializerOptions options = null) {
-				return JsonSerializer.Serialize(this, options??defaultOptions);
-			}
-			
-			public override PointCloud2 from_json(string json, JsonSerializerOptions options = null) {
-				return JsonSerializer.Deserialize<PointCloud2>(json, options??defaultOptions);
-			}
-		}
-	}
+    /** This message holds a collection of N-dimensional points, which may contain additional information such as normals, intensity, etc. The point data is stored as a binary blob, its layout described by the contents of the "fields" array.  The point cloud data may be organized 2d (image-like) or 1d (unordered). Point clouds organized as 2d images may be produced by camera depth sensors such as stereo or time-of-flight. Time of sensor data acquisition, and the coordinate frame ID (for 3d points). 2D structure of the point cloud. If the cloud is unordered, height is 1 and width is the length of the point cloud. Describes the channels and their layout in the binary data blob. */
+    
+    public record PointCloud2 () {
+        public std_msgs.Header header { get; set; }= new();
+        public uint height { get; set; }= 0;
+        public uint width { get; set; }= 0;
+        public List<PointField> fields { get; set; }= new();
+        /** Is this data bigendian? */
+        public bool is_bigendian { get; set; }= false;
+        /** Length of a point in bytes */
+        public uint point_step { get; set; }= 0;
+        /** Length of a row in bytes */
+        public uint row_step { get; set; }= 0;
+        /** Actual point data, size is (row_step*height) */
+        public List<byte> data { get; set; }= new();
+        /** True if there are no invalid points */
+        public bool is_dense { get; set; }= false;
+    }
+    
+     namespace msg {
+        /** This message holds a collection of N-dimensional points, which may contain additional information such as normals, intensity, etc. The point data is stored as a binary blob, its layout described by the contents of the "fields" array.  The point cloud data may be organized 2d (image-like) or 1d (unordered). Point clouds organized as 2d images may be produced by camera depth sensors such as stereo or time-of-flight. Time of sensor data acquisition, and the coordinate frame ID (for 3d points). 2D structure of the point cloud. If the cloud is unordered, height is 1 and width is the length of the point cloud. Describes the channels and their layout in the binary data blob. */
+        
+        public class PointCloud2 : BaseMessage {
+            
+            /** The path to the topic you are sending to. */
+            public override string topic { get; set; }= "";
+            /** The type of topic you are sending. */
+            public override string msgType { get; set; }= "sensor_msgs/msg/PointCloud2";
+            public sensor_msgs.PointCloud2 data { get; set; }= new();
+            public override string to_json(JsonSerializerOptions options = null) {
+                return JsonSerializer.Serialize(this, options??defaultOptions);
+            }
+            
+            public override PointCloud2 from_json(string json, JsonSerializerOptions options = null) {
+                return JsonSerializer.Deserialize<PointCloud2>(json, options??defaultOptions);
+            }
+        }
+    }
 }
 
 

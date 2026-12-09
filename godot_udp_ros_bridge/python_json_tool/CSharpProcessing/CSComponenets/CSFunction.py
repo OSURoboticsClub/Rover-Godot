@@ -12,7 +12,6 @@ class CSFunction():
         """Returns a string representing the definition of this function"""
         returnString = createComment(self.docs)
 
-        returnString += self.docs
         # Is it public?
         if(public): returnString += "public "
         else: returnString += "private "

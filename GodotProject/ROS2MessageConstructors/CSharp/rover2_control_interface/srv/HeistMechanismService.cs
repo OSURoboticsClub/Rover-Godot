@@ -26,30 +26,30 @@ using System.Linq;
 namespace ROS2Messages.rover2_control_interface.srv;
 
 public class HeistMechanismService : BaseService {
-	public record Request () {
-		public byte command { get; set; }= 0;
-		public string message { get; set; }= "";
-	}
-	
-	public record Response () {
-		public bool success { get; set; }= false;
-		public string result_msg { get; set; }= "";
-	}
-	
-	
-	/** <summary>The path to the service you are sending to.</summary> */
-	public override string service { get; set; }= "";
-	/** <summary>The type of service you are sending.</summary> */
-	public override string srvType { get; set; }= "rover2_control_interface/srv/HeistMechanismService";
-	public Request request { get; set; }= null;
-	public Response response { get; set; }= null;
-	public override string to_json(JsonSerializerOptions options = null) {
-		return JsonSerializer.Serialize(this, options??defaultOptions);
-	}
-	
-	public override HeistMechanismService from_json(string json, JsonSerializerOptions options = null) {
-		return JsonSerializer.Deserialize<HeistMechanismService>(json, options??defaultOptions);
-	}
+    public record Request () {
+        public byte command { get; set; }= 0;
+        public string message { get; set; }= "";
+    }
+    
+    public record Response () {
+        public bool success { get; set; }= false;
+        public string result_msg { get; set; }= "";
+    }
+    
+    
+    /** The path to the service you are sending to. */
+    public override string service { get; set; }= "";
+    /** The type of service you are sending. */
+    public override string srvType { get; set; }= "rover2_control_interface/srv/HeistMechanismService";
+    public Request request { get; set; }= null;
+    public Response response { get; set; }= null;
+    public override string to_json(JsonSerializerOptions options = null) {
+        return JsonSerializer.Serialize(this, options??defaultOptions);
+    }
+    
+    public override HeistMechanismService from_json(string json, JsonSerializerOptions options = null) {
+        return JsonSerializer.Deserialize<HeistMechanismService>(json, options??defaultOptions);
+    }
 }
 
 

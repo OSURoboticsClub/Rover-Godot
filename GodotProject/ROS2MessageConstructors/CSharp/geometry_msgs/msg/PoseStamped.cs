@@ -38,30 +38,32 @@ using Godot.Collections;
 using System.Linq;
 
 namespace ROS2Messages.geometry_msgs{
-	/** <summary>A Pose with reference coordinate frame and timestamp </summary> */
-	public record PoseStamped () {
-		public std_msgs.Header header { get; set; }= new();
-		public Pose pose { get; set; }= new();
-	}
-	
-	 namespace msg {
-		/** <summary>A Pose with reference coordinate frame and timestamp </summary> */
-		public class PoseStampedMessage : BaseMessage {
-			
-			/** <summary>The path to the topic you are sending to.</summary> */
-			public override string topic { get; set; }= "";
-			/** <summary>The type of topic you are sending.</summary> */
-			public override string msgType { get; set; }= "geometry_msgs/msg/PoseStamped";
-			public geometry_msgs.PoseStamped data { get; set; }= new();
-			public override string to_json(JsonSerializerOptions options = null) {
-				return JsonSerializer.Serialize(this, options??defaultOptions);
-			}
-			
-			public override PoseStampedMessage from_json(string json, JsonSerializerOptions options = null) {
-				return JsonSerializer.Deserialize<PoseStampedMessage>(json, options??defaultOptions);
-			}
-		}
-	}
+    /** A Pose with reference coordinate frame and timestamp */
+    
+    public record PoseStamped () {
+        public std_msgs.Header header { get; set; }= new();
+        public Pose pose { get; set; }= new();
+    }
+    
+     namespace msg {
+        /** A Pose with reference coordinate frame and timestamp */
+        
+        public class PoseStamped : BaseMessage {
+            
+            /** The path to the topic you are sending to. */
+            public override string topic { get; set; }= "";
+            /** The type of topic you are sending. */
+            public override string msgType { get; set; }= "geometry_msgs/msg/PoseStamped";
+            public geometry_msgs.PoseStamped data { get; set; }= new();
+            public override string to_json(JsonSerializerOptions options = null) {
+                return JsonSerializer.Serialize(this, options??defaultOptions);
+            }
+            
+            public override PoseStamped from_json(string json, JsonSerializerOptions options = null) {
+                return JsonSerializer.Deserialize<PoseStamped>(json, options??defaultOptions);
+            }
+        }
+    }
 }
 
 

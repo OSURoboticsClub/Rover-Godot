@@ -22,32 +22,34 @@ using Godot.Collections;
 using System.Linq;
 
 namespace ROS2Messages.geometry_msgs{
-	/** <summary>This represents an orientation in free space in quaternion form. </summary> */
-	public record Quaternion () {
-		public double x { get; set; }= 0.0;
-		public double y { get; set; }= 0.0;
-		public double z { get; set; }= 0.0;
-		public double w { get; set; }= 0.0;
-	}
-	
-	 namespace msg {
-		/** <summary>This represents an orientation in free space in quaternion form. </summary> */
-		public class QuaternionMessage : BaseMessage {
-			
-			/** <summary>The path to the topic you are sending to.</summary> */
-			public override string topic { get; set; }= "";
-			/** <summary>The type of topic you are sending.</summary> */
-			public override string msgType { get; set; }= "geometry_msgs/msg/Quaternion";
-			public geometry_msgs.Quaternion data { get; set; }= new();
-			public override string to_json(JsonSerializerOptions options = null) {
-				return JsonSerializer.Serialize(this, options??defaultOptions);
-			}
-			
-			public override QuaternionMessage from_json(string json, JsonSerializerOptions options = null) {
-				return JsonSerializer.Deserialize<QuaternionMessage>(json, options??defaultOptions);
-			}
-		}
-	}
+    /** This represents an orientation in free space in quaternion form. */
+    
+    public record Quaternion () {
+        public double x { get; set; }= 0.0;
+        public double y { get; set; }= 0.0;
+        public double z { get; set; }= 0.0;
+        public double w { get; set; }= 0.0;
+    }
+    
+     namespace msg {
+        /** This represents an orientation in free space in quaternion form. */
+        
+        public class Quaternion : BaseMessage {
+            
+            /** The path to the topic you are sending to. */
+            public override string topic { get; set; }= "";
+            /** The type of topic you are sending. */
+            public override string msgType { get; set; }= "geometry_msgs/msg/Quaternion";
+            public geometry_msgs.Quaternion data { get; set; }= new();
+            public override string to_json(JsonSerializerOptions options = null) {
+                return JsonSerializer.Serialize(this, options??defaultOptions);
+            }
+            
+            public override Quaternion from_json(string json, JsonSerializerOptions options = null) {
+                return JsonSerializer.Deserialize<Quaternion>(json, options??defaultOptions);
+            }
+        }
+    }
 }
 
 

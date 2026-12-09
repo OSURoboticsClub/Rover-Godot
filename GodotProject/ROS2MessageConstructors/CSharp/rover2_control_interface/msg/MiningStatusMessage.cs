@@ -33,42 +33,42 @@ using Godot.Collections;
 using System.Linq;
 
 namespace ROS2Messages.rover2_control_interface{
-	
-	public record MiningStatusMessage () {
-		public float probe_temp_c { get; set; }= 0.0f;
-		public float probe_moisture { get; set; }= 0.0f;
-		public float probe_loss_tangent { get; set; }= 0.0f;
-		public float probe_soil_elec_cond { get; set; }= 0.0f;
-		public float probe_real_dielec_perm { get; set; }= 0.0f;
-		public float probe_imag_dielec_perm { get; set; }= 0.0f;
-		public int motor_current_position { get; set; }= 0;
-		public int linear_current_position { get; set; }= 0;
-		public ushort temp1 { get; set; }= 0;
-		public ushort temp2 { get; set; }= 0;
-		public float motor_current { get; set; }= 0.0f;
-		public float linear_current { get; set; }= 0.0f;
-		public bool switch1_out { get; set; }= false;
-		public bool switch2_out { get; set; }= false;
-		public bool homing_needed { get; set; }= false;
-	}
-	
-	 namespace msg {
-		public class MiningStatusMessage : BaseMessage {
-			
-			/** <summary>The path to the topic you are sending to.</summary> */
-			public override string topic { get; set; }= "";
-			/** <summary>The type of topic you are sending.</summary> */
-			public override string msgType { get; set; }= "rover2_control_interface/msg/MiningStatusMessage";
-			public rover2_control_interface.MiningStatusMessage data { get; set; }= new();
-			public override string to_json(JsonSerializerOptions options = null) {
-				return JsonSerializer.Serialize(this, options??defaultOptions);
-			}
-			
-			public override MiningStatusMessage from_json(string json, JsonSerializerOptions options = null) {
-				return JsonSerializer.Deserialize<MiningStatusMessage>(json, options??defaultOptions);
-			}
-		}
-	}
+    
+    public record MiningStatusMessage () {
+        public float probe_temp_c { get; set; }= 0.0f;
+        public float probe_moisture { get; set; }= 0.0f;
+        public float probe_loss_tangent { get; set; }= 0.0f;
+        public float probe_soil_elec_cond { get; set; }= 0.0f;
+        public float probe_real_dielec_perm { get; set; }= 0.0f;
+        public float probe_imag_dielec_perm { get; set; }= 0.0f;
+        public int motor_current_position { get; set; }= 0;
+        public int linear_current_position { get; set; }= 0;
+        public ushort temp1 { get; set; }= 0;
+        public ushort temp2 { get; set; }= 0;
+        public float motor_current { get; set; }= 0.0f;
+        public float linear_current { get; set; }= 0.0f;
+        public bool switch1_out { get; set; }= false;
+        public bool switch2_out { get; set; }= false;
+        public bool homing_needed { get; set; }= false;
+    }
+    
+     namespace msg {
+        public class MiningStatusMessage : BaseMessage {
+            
+            /** The path to the topic you are sending to. */
+            public override string topic { get; set; }= "";
+            /** The type of topic you are sending. */
+            public override string msgType { get; set; }= "rover2_control_interface/msg/MiningStatusMessage";
+            public rover2_control_interface.MiningStatusMessage data { get; set; }= new();
+            public override string to_json(JsonSerializerOptions options = null) {
+                return JsonSerializer.Serialize(this, options??defaultOptions);
+            }
+            
+            public override MiningStatusMessage from_json(string json, JsonSerializerOptions options = null) {
+                return JsonSerializer.Deserialize<MiningStatusMessage>(json, options??defaultOptions);
+            }
+        }
+    }
 }
 
 

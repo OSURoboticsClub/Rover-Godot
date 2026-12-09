@@ -28,30 +28,32 @@ using Godot.Collections;
 using System.Linq;
 
 namespace ROS2Messages.geometry_msgs{
-	/** <summary>This expresses acceleration in free space broken into its linear and angular parts. </summary> */
-	public record Accel () {
-		public Vector3 linear { get; set; }= new();
-		public Vector3 angular { get; set; }= new();
-	}
-	
-	 namespace msg {
-		/** <summary>This expresses acceleration in free space broken into its linear and angular parts. </summary> */
-		public class AccelMessage : BaseMessage {
-			
-			/** <summary>The path to the topic you are sending to.</summary> */
-			public override string topic { get; set; }= "";
-			/** <summary>The type of topic you are sending.</summary> */
-			public override string msgType { get; set; }= "geometry_msgs/msg/Accel";
-			public geometry_msgs.Accel data { get; set; }= new();
-			public override string to_json(JsonSerializerOptions options = null) {
-				return JsonSerializer.Serialize(this, options??defaultOptions);
-			}
-			
-			public override AccelMessage from_json(string json, JsonSerializerOptions options = null) {
-				return JsonSerializer.Deserialize<AccelMessage>(json, options??defaultOptions);
-			}
-		}
-	}
+    /** This expresses acceleration in free space broken into its linear and angular parts. */
+    
+    public record Accel () {
+        public Vector3 linear { get; set; }= new();
+        public Vector3 angular { get; set; }= new();
+    }
+    
+     namespace msg {
+        /** This expresses acceleration in free space broken into its linear and angular parts. */
+        
+        public class Accel : BaseMessage {
+            
+            /** The path to the topic you are sending to. */
+            public override string topic { get; set; }= "";
+            /** The type of topic you are sending. */
+            public override string msgType { get; set; }= "geometry_msgs/msg/Accel";
+            public geometry_msgs.Accel data { get; set; }= new();
+            public override string to_json(JsonSerializerOptions options = null) {
+                return JsonSerializer.Serialize(this, options??defaultOptions);
+            }
+            
+            public override Accel from_json(string json, JsonSerializerOptions options = null) {
+                return JsonSerializer.Deserialize<Accel>(json, options??defaultOptions);
+            }
+        }
+    }
 }
 
 

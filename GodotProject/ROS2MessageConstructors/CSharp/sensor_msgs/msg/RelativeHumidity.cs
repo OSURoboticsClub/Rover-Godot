@@ -27,34 +27,36 @@ using Godot.Collections;
 using System.Linq;
 
 namespace ROS2Messages.sensor_msgs{
-	/** <summary>Single reading from a relative humidity sensor. Defines the ratio of partial pressure of water vapor to the saturated vapor pressure at a temperature. </summary> */
-	public record RelativeHumidity () {
-		/** <summary>timestamp of the measurement</summary> */
-		public std_msgs.Header header { get; set; }= new();
-		/** <summary>Expression of the relative humidity</summary> */
-		public double relative_humidity { get; set; }= 0.0;
-		/** <summary>0 is interpreted as variance unknown</summary> */
-		public double variance { get; set; }= 0.0;
-	}
-	
-	 namespace msg {
-		/** <summary>Single reading from a relative humidity sensor. Defines the ratio of partial pressure of water vapor to the saturated vapor pressure at a temperature. </summary> */
-		public class RelativeHumidity : BaseMessage {
-			
-			/** <summary>The path to the topic you are sending to.</summary> */
-			public override string topic { get; set; }= "";
-			/** <summary>The type of topic you are sending.</summary> */
-			public override string msgType { get; set; }= "sensor_msgs/msg/RelativeHumidity";
-			public sensor_msgs.RelativeHumidity data { get; set; }= new();
-			public override string to_json(JsonSerializerOptions options = null) {
-				return JsonSerializer.Serialize(this, options??defaultOptions);
-			}
-			
-			public override RelativeHumidity from_json(string json, JsonSerializerOptions options = null) {
-				return JsonSerializer.Deserialize<RelativeHumidity>(json, options??defaultOptions);
-			}
-		}
-	}
+    /** Single reading from a relative humidity sensor. Defines the ratio of partial pressure of water vapor to the saturated vapor pressure at a temperature. */
+    
+    public record RelativeHumidity () {
+        /** timestamp of the measurement */
+        public std_msgs.Header header { get; set; }= new();
+        /** Expression of the relative humidity */
+        public double relative_humidity { get; set; }= 0.0;
+        /** 0 is interpreted as variance unknown */
+        public double variance { get; set; }= 0.0;
+    }
+    
+     namespace msg {
+        /** Single reading from a relative humidity sensor. Defines the ratio of partial pressure of water vapor to the saturated vapor pressure at a temperature. */
+        
+        public class RelativeHumidity : BaseMessage {
+            
+            /** The path to the topic you are sending to. */
+            public override string topic { get; set; }= "";
+            /** The type of topic you are sending. */
+            public override string msgType { get; set; }= "sensor_msgs/msg/RelativeHumidity";
+            public sensor_msgs.RelativeHumidity data { get; set; }= new();
+            public override string to_json(JsonSerializerOptions options = null) {
+                return JsonSerializer.Serialize(this, options??defaultOptions);
+            }
+            
+            public override RelativeHumidity from_json(string json, JsonSerializerOptions options = null) {
+                return JsonSerializer.Deserialize<RelativeHumidity>(json, options??defaultOptions);
+            }
+        }
+    }
 }
 
 

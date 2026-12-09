@@ -27,31 +27,33 @@ using Godot.Collections;
 using System.Linq;
 
 namespace ROS2Messages.sensor_msgs{
-	/** <summary>Reports the state of a joystick's axes and buttons. The timestamp is the time at which data is received from the joystick. The axes measurements from a joystick. The buttons measurements from a joystick. </summary> */
-	public record Joy () {
-		public std_msgs.Header header { get; set; }= new();
-		public List<float> axes { get; set; }= new();
-		public List<int> buttons { get; set; }= new();
-	}
-	
-	 namespace msg {
-		/** <summary>Reports the state of a joystick's axes and buttons. The timestamp is the time at which data is received from the joystick. The axes measurements from a joystick. The buttons measurements from a joystick. </summary> */
-		public class Joy : BaseMessage {
-			
-			/** <summary>The path to the topic you are sending to.</summary> */
-			public override string topic { get; set; }= "";
-			/** <summary>The type of topic you are sending.</summary> */
-			public override string msgType { get; set; }= "sensor_msgs/msg/Joy";
-			public sensor_msgs.Joy data { get; set; }= new();
-			public override string to_json(JsonSerializerOptions options = null) {
-				return JsonSerializer.Serialize(this, options??defaultOptions);
-			}
-			
-			public override Joy from_json(string json, JsonSerializerOptions options = null) {
-				return JsonSerializer.Deserialize<Joy>(json, options??defaultOptions);
-			}
-		}
-	}
+    /** Reports the state of a joystick's axes and buttons. The timestamp is the time at which data is received from the joystick. The axes measurements from a joystick. The buttons measurements from a joystick. */
+    
+    public record Joy () {
+        public std_msgs.Header header { get; set; }= new();
+        public List<float> axes { get; set; }= new();
+        public List<int> buttons { get; set; }= new();
+    }
+    
+     namespace msg {
+        /** Reports the state of a joystick's axes and buttons. The timestamp is the time at which data is received from the joystick. The axes measurements from a joystick. The buttons measurements from a joystick. */
+        
+        public class Joy : BaseMessage {
+            
+            /** The path to the topic you are sending to. */
+            public override string topic { get; set; }= "";
+            /** The type of topic you are sending. */
+            public override string msgType { get; set; }= "sensor_msgs/msg/Joy";
+            public sensor_msgs.Joy data { get; set; }= new();
+            public override string to_json(JsonSerializerOptions options = null) {
+                return JsonSerializer.Serialize(this, options??defaultOptions);
+            }
+            
+            public override Joy from_json(string json, JsonSerializerOptions options = null) {
+                return JsonSerializer.Deserialize<Joy>(json, options??defaultOptions);
+            }
+        }
+    }
 }
 
 

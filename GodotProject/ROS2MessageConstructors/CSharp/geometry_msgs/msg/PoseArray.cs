@@ -38,30 +38,32 @@ using Godot.Collections;
 using System.Linq;
 
 namespace ROS2Messages.geometry_msgs{
-	/** <summary>An array of poses with a header for global reference. </summary> */
-	public record PoseArray () {
-		public std_msgs.Header header { get; set; }= new();
-		public List<Pose> poses { get; set; }= new();
-	}
-	
-	 namespace msg {
-		/** <summary>An array of poses with a header for global reference. </summary> */
-		public class PoseArrayMessage : BaseMessage {
-			
-			/** <summary>The path to the topic you are sending to.</summary> */
-			public override string topic { get; set; }= "";
-			/** <summary>The type of topic you are sending.</summary> */
-			public override string msgType { get; set; }= "geometry_msgs/msg/PoseArray";
-			public geometry_msgs.PoseArray data { get; set; }= new();
-			public override string to_json(JsonSerializerOptions options = null) {
-				return JsonSerializer.Serialize(this, options??defaultOptions);
-			}
-			
-			public override PoseArrayMessage from_json(string json, JsonSerializerOptions options = null) {
-				return JsonSerializer.Deserialize<PoseArrayMessage>(json, options??defaultOptions);
-			}
-		}
-	}
+    /** An array of poses with a header for global reference. */
+    
+    public record PoseArray () {
+        public std_msgs.Header header { get; set; }= new();
+        public List<Pose> poses { get; set; }= new();
+    }
+    
+     namespace msg {
+        /** An array of poses with a header for global reference. */
+        
+        public class PoseArray : BaseMessage {
+            
+            /** The path to the topic you are sending to. */
+            public override string topic { get; set; }= "";
+            /** The type of topic you are sending. */
+            public override string msgType { get; set; }= "geometry_msgs/msg/PoseArray";
+            public geometry_msgs.PoseArray data { get; set; }= new();
+            public override string to_json(JsonSerializerOptions options = null) {
+                return JsonSerializer.Serialize(this, options??defaultOptions);
+            }
+            
+            public override PoseArray from_json(string json, JsonSerializerOptions options = null) {
+                return JsonSerializer.Deserialize<PoseArray>(json, options??defaultOptions);
+            }
+        }
+    }
 }
 
 

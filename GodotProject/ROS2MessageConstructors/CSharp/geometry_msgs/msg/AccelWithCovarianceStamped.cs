@@ -40,30 +40,32 @@ using Godot.Collections;
 using System.Linq;
 
 namespace ROS2Messages.geometry_msgs{
-	/** <summary>This represents an estimated accel with reference coordinate frame and timestamp. </summary> */
-	public record AccelWithCovarianceStamped () {
-		public std_msgs.Header header { get; set; }= new();
-		public AccelWithCovariance accel { get; set; }= new();
-	}
-	
-	 namespace msg {
-		/** <summary>This represents an estimated accel with reference coordinate frame and timestamp. </summary> */
-		public class AccelWithCovarianceStampedMessage : BaseMessage {
-			
-			/** <summary>The path to the topic you are sending to.</summary> */
-			public override string topic { get; set; }= "";
-			/** <summary>The type of topic you are sending.</summary> */
-			public override string msgType { get; set; }= "geometry_msgs/msg/AccelWithCovarianceStamped";
-			public geometry_msgs.AccelWithCovarianceStamped data { get; set; }= new();
-			public override string to_json(JsonSerializerOptions options = null) {
-				return JsonSerializer.Serialize(this, options??defaultOptions);
-			}
-			
-			public override AccelWithCovarianceStampedMessage from_json(string json, JsonSerializerOptions options = null) {
-				return JsonSerializer.Deserialize<AccelWithCovarianceStampedMessage>(json, options??defaultOptions);
-			}
-		}
-	}
+    /** This represents an estimated accel with reference coordinate frame and timestamp. */
+    
+    public record AccelWithCovarianceStamped () {
+        public std_msgs.Header header { get; set; }= new();
+        public AccelWithCovariance accel { get; set; }= new();
+    }
+    
+     namespace msg {
+        /** This represents an estimated accel with reference coordinate frame and timestamp. */
+        
+        public class AccelWithCovarianceStamped : BaseMessage {
+            
+            /** The path to the topic you are sending to. */
+            public override string topic { get; set; }= "";
+            /** The type of topic you are sending. */
+            public override string msgType { get; set; }= "geometry_msgs/msg/AccelWithCovarianceStamped";
+            public geometry_msgs.AccelWithCovarianceStamped data { get; set; }= new();
+            public override string to_json(JsonSerializerOptions options = null) {
+                return JsonSerializer.Serialize(this, options??defaultOptions);
+            }
+            
+            public override AccelWithCovarianceStamped from_json(string json, JsonSerializerOptions options = null) {
+                return JsonSerializer.Deserialize<AccelWithCovarianceStamped>(json, options??defaultOptions);
+            }
+        }
+    }
 }
 
 

@@ -37,30 +37,32 @@ using Godot.Collections;
 using System.Linq;
 
 namespace ROS2Messages.geometry_msgs{
-	/** <summary>An accel with reference coordinate frame and timestamp </summary> */
-	public record AccelStamped () {
-		public std_msgs.Header header { get; set; }= new();
-		public Accel accel { get; set; }= new();
-	}
-	
-	 namespace msg {
-		/** <summary>An accel with reference coordinate frame and timestamp </summary> */
-		public class AccelStampedMessage : BaseMessage {
-			
-			/** <summary>The path to the topic you are sending to.</summary> */
-			public override string topic { get; set; }= "";
-			/** <summary>The type of topic you are sending.</summary> */
-			public override string msgType { get; set; }= "geometry_msgs/msg/AccelStamped";
-			public geometry_msgs.AccelStamped data { get; set; }= new();
-			public override string to_json(JsonSerializerOptions options = null) {
-				return JsonSerializer.Serialize(this, options??defaultOptions);
-			}
-			
-			public override AccelStampedMessage from_json(string json, JsonSerializerOptions options = null) {
-				return JsonSerializer.Deserialize<AccelStampedMessage>(json, options??defaultOptions);
-			}
-		}
-	}
+    /** An accel with reference coordinate frame and timestamp */
+    
+    public record AccelStamped () {
+        public std_msgs.Header header { get; set; }= new();
+        public Accel accel { get; set; }= new();
+    }
+    
+     namespace msg {
+        /** An accel with reference coordinate frame and timestamp */
+        
+        public class AccelStamped : BaseMessage {
+            
+            /** The path to the topic you are sending to. */
+            public override string topic { get; set; }= "";
+            /** The type of topic you are sending. */
+            public override string msgType { get; set; }= "geometry_msgs/msg/AccelStamped";
+            public geometry_msgs.AccelStamped data { get; set; }= new();
+            public override string to_json(JsonSerializerOptions options = null) {
+                return JsonSerializer.Serialize(this, options??defaultOptions);
+            }
+            
+            public override AccelStamped from_json(string json, JsonSerializerOptions options = null) {
+                return JsonSerializer.Deserialize<AccelStamped>(json, options??defaultOptions);
+            }
+        }
+    }
 }
 
 

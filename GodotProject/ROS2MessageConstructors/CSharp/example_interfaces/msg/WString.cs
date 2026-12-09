@@ -19,29 +19,31 @@ using Godot.Collections;
 using System.Linq;
 
 namespace ROS2Messages.example_interfaces{
-	/** <summary>This is an example message of using a primitive datatype, wstring. If you want to test with this that's fine, but if you are deploying it into a system you should create a semantically meaningful message type. If you want to embed it in another message, use the primitive data type instead. </summary> */
-	public record WString () {
-		public string data { get; set; }= "";
-	}
-	
-	 namespace msg {
-		/** <summary>This is an example message of using a primitive datatype, wstring. If you want to test with this that's fine, but if you are deploying it into a system you should create a semantically meaningful message type. If you want to embed it in another message, use the primitive data type instead. </summary> */
-		public class WString : BaseMessage {
-			
-			/** <summary>The path to the topic you are sending to.</summary> */
-			public override string topic { get; set; }= "";
-			/** <summary>The type of topic you are sending.</summary> */
-			public override string msgType { get; set; }= "example_interfaces/msg/WString";
-			public example_interfaces.WString data { get; set; }= new();
-			public override string to_json(JsonSerializerOptions options = null) {
-				return JsonSerializer.Serialize(this, options??defaultOptions);
-			}
-			
-			public override WString from_json(string json, JsonSerializerOptions options = null) {
-				return JsonSerializer.Deserialize<WString>(json, options??defaultOptions);
-			}
-		}
-	}
+    /** This is an example message of using a primitive datatype, wstring. If you want to test with this that's fine, but if you are deploying it into a system you should create a semantically meaningful message type. If you want to embed it in another message, use the primitive data type instead. */
+    
+    public record WString () {
+        public string data { get; set; }= "";
+    }
+    
+     namespace msg {
+        /** This is an example message of using a primitive datatype, wstring. If you want to test with this that's fine, but if you are deploying it into a system you should create a semantically meaningful message type. If you want to embed it in another message, use the primitive data type instead. */
+        
+        public class WString : BaseMessage {
+            
+            /** The path to the topic you are sending to. */
+            public override string topic { get; set; }= "";
+            /** The type of topic you are sending. */
+            public override string msgType { get; set; }= "example_interfaces/msg/WString";
+            public example_interfaces.WString data { get; set; }= new();
+            public override string to_json(JsonSerializerOptions options = null) {
+                return JsonSerializer.Serialize(this, options??defaultOptions);
+            }
+            
+            public override WString from_json(string json, JsonSerializerOptions options = null) {
+                return JsonSerializer.Deserialize<WString>(json, options??defaultOptions);
+            }
+        }
+    }
 }
 
 

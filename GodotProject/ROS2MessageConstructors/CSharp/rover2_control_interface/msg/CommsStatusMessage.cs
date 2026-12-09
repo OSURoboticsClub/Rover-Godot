@@ -29,38 +29,38 @@ using Godot.Collections;
 using System.Linq;
 
 namespace ROS2Messages.rover2_control_interface{
-	
-	public record CommsStatusMessage () {
-		public int signal_level { get; set; }= 0;
-		public int noise_level { get; set; }= 0;
-		public int frequency { get; set; }= 0;
-		public int channel { get; set; }= 0;
-		public string rxmcs { get; set; }= "";
-		public string txmcs { get; set; }= "";
-		public float rxbitrate { get; set; }= 0.0f;
-		public float txbitrate { get; set; }= 0.0f;
-		public float txpower { get; set; }= 0.0f;
-		public int channel_width { get; set; }= 0;
-		public bool connected_to_target { get; set; }= false;
-	}
-	
-	 namespace msg {
-		public class CommsStatusMessage : BaseMessage {
-			
-			/** <summary>The path to the topic you are sending to.</summary> */
-			public override string topic { get; set; }= "";
-			/** <summary>The type of topic you are sending.</summary> */
-			public override string msgType { get; set; }= "rover2_control_interface/msg/CommsStatusMessage";
-			public rover2_control_interface.CommsStatusMessage data { get; set; }= new();
-			public override string to_json(JsonSerializerOptions options = null) {
-				return JsonSerializer.Serialize(this, options??defaultOptions);
-			}
-			
-			public override CommsStatusMessage from_json(string json, JsonSerializerOptions options = null) {
-				return JsonSerializer.Deserialize<CommsStatusMessage>(json, options??defaultOptions);
-			}
-		}
-	}
+    
+    public record CommsStatusMessage () {
+        public int signal_level { get; set; }= 0;
+        public int noise_level { get; set; }= 0;
+        public int frequency { get; set; }= 0;
+        public int channel { get; set; }= 0;
+        public string rxmcs { get; set; }= "";
+        public string txmcs { get; set; }= "";
+        public float rxbitrate { get; set; }= 0.0f;
+        public float txbitrate { get; set; }= 0.0f;
+        public float txpower { get; set; }= 0.0f;
+        public int channel_width { get; set; }= 0;
+        public bool connected_to_target { get; set; }= false;
+    }
+    
+     namespace msg {
+        public class CommsStatusMessage : BaseMessage {
+            
+            /** The path to the topic you are sending to. */
+            public override string topic { get; set; }= "";
+            /** The type of topic you are sending. */
+            public override string msgType { get; set; }= "rover2_control_interface/msg/CommsStatusMessage";
+            public rover2_control_interface.CommsStatusMessage data { get; set; }= new();
+            public override string to_json(JsonSerializerOptions options = null) {
+                return JsonSerializer.Serialize(this, options??defaultOptions);
+            }
+            
+            public override CommsStatusMessage from_json(string json, JsonSerializerOptions options = null) {
+                return JsonSerializer.Deserialize<CommsStatusMessage>(json, options??defaultOptions);
+            }
+        }
+    }
 }
 
 

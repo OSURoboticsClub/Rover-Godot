@@ -24,33 +24,33 @@ using Godot.Collections;
 using System.Linq;
 
 namespace ROS2Messages.rover2_control_interface{
-	
-	public record CameraControlMessage () {
-		public bool cam_shoot { get; set; }= false;
-		public bool cam_zoom_in_full { get; set; }= false;
-		public bool cam_zoom_out_full { get; set; }= false;
-		public bool cam_zoom_in { get; set; }= false;
-		public bool cam_zoom_out { get; set; }= false;
-		public byte cam_change_view { get; set; }= 0;
-	}
-	
-	 namespace msg {
-		public class CameraControlMessage : BaseMessage {
-			
-			/** <summary>The path to the topic you are sending to.</summary> */
-			public override string topic { get; set; }= "";
-			/** <summary>The type of topic you are sending.</summary> */
-			public override string msgType { get; set; }= "rover2_control_interface/msg/CameraControlMessage";
-			public rover2_control_interface.CameraControlMessage data { get; set; }= new();
-			public override string to_json(JsonSerializerOptions options = null) {
-				return JsonSerializer.Serialize(this, options??defaultOptions);
-			}
-			
-			public override CameraControlMessage from_json(string json, JsonSerializerOptions options = null) {
-				return JsonSerializer.Deserialize<CameraControlMessage>(json, options??defaultOptions);
-			}
-		}
-	}
+    
+    public record CameraControlMessage () {
+        public bool cam_shoot { get; set; }= false;
+        public bool cam_zoom_in_full { get; set; }= false;
+        public bool cam_zoom_out_full { get; set; }= false;
+        public bool cam_zoom_in { get; set; }= false;
+        public bool cam_zoom_out { get; set; }= false;
+        public byte cam_change_view { get; set; }= 0;
+    }
+    
+     namespace msg {
+        public class CameraControlMessage : BaseMessage {
+            
+            /** The path to the topic you are sending to. */
+            public override string topic { get; set; }= "";
+            /** The type of topic you are sending. */
+            public override string msgType { get; set; }= "rover2_control_interface/msg/CameraControlMessage";
+            public rover2_control_interface.CameraControlMessage data { get; set; }= new();
+            public override string to_json(JsonSerializerOptions options = null) {
+                return JsonSerializer.Serialize(this, options??defaultOptions);
+            }
+            
+            public override CameraControlMessage from_json(string json, JsonSerializerOptions options = null) {
+                return JsonSerializer.Deserialize<CameraControlMessage>(json, options??defaultOptions);
+            }
+        }
+    }
 }
 
 

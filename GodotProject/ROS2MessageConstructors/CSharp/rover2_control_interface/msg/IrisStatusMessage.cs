@@ -20,29 +20,29 @@ using Godot.Collections;
 using System.Linq;
 
 namespace ROS2Messages.rover2_control_interface{
-	
-	public record IrisStatusMessage () {
-		public bool iris_connected { get; set; }= false;
-		public ushort voltage_24v { get; set; }= 0;
-	}
-	
-	 namespace msg {
-		public class IrisStatusMessage : BaseMessage {
-			
-			/** <summary>The path to the topic you are sending to.</summary> */
-			public override string topic { get; set; }= "";
-			/** <summary>The type of topic you are sending.</summary> */
-			public override string msgType { get; set; }= "rover2_control_interface/msg/IrisStatusMessage";
-			public rover2_control_interface.IrisStatusMessage data { get; set; }= new();
-			public override string to_json(JsonSerializerOptions options = null) {
-				return JsonSerializer.Serialize(this, options??defaultOptions);
-			}
-			
-			public override IrisStatusMessage from_json(string json, JsonSerializerOptions options = null) {
-				return JsonSerializer.Deserialize<IrisStatusMessage>(json, options??defaultOptions);
-			}
-		}
-	}
+    
+    public record IrisStatusMessage () {
+        public bool iris_connected { get; set; }= false;
+        public ushort voltage_24v { get; set; }= 0;
+    }
+    
+     namespace msg {
+        public class IrisStatusMessage : BaseMessage {
+            
+            /** The path to the topic you are sending to. */
+            public override string topic { get; set; }= "";
+            /** The type of topic you are sending. */
+            public override string msgType { get; set; }= "rover2_control_interface/msg/IrisStatusMessage";
+            public rover2_control_interface.IrisStatusMessage data { get; set; }= new();
+            public override string to_json(JsonSerializerOptions options = null) {
+                return JsonSerializer.Serialize(this, options??defaultOptions);
+            }
+            
+            public override IrisStatusMessage from_json(string json, JsonSerializerOptions options = null) {
+                return JsonSerializer.Deserialize<IrisStatusMessage>(json, options??defaultOptions);
+            }
+        }
+    }
 }
 
 

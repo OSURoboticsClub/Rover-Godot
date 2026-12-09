@@ -32,41 +32,41 @@ using Godot.Collections;
 using System.Linq;
 
 namespace ROS2Messages.rover2_control_interface{
-	
-	public record MiningControlMessage () {
-		public int motor_set_position_positive { get; set; }= 0;
-		public int motor_set_position_negative { get; set; }= 0;
-		public int motor_set_position_absolute { get; set; }= 0;
-		public bool motor_go_home { get; set; }= false;
-		public bool motor_stop { get; set; }= false;
-		public int linear_set_position_positive { get; set; }= 0;
-		public int linear_set_position_negative { get; set; }= 0;
-		public int linear_set_position_absolute { get; set; }= 0;
-		public bool linear_stop { get; set; }= false;
-		public ushort servo1_target { get; set; }= 0;
-		public ushort servo2_target { get; set; }= 0;
-		public bool probe_take_reading { get; set; }= false;
-		public bool overtravel { get; set; }= false;
-		public byte compartment { get; set; }= 0;
-	}
-	
-	 namespace msg {
-		public class MiningControlMessage : BaseMessage {
-			
-			/** <summary>The path to the topic you are sending to.</summary> */
-			public override string topic { get; set; }= "";
-			/** <summary>The type of topic you are sending.</summary> */
-			public override string msgType { get; set; }= "rover2_control_interface/msg/MiningControlMessage";
-			public rover2_control_interface.MiningControlMessage data { get; set; }= new();
-			public override string to_json(JsonSerializerOptions options = null) {
-				return JsonSerializer.Serialize(this, options??defaultOptions);
-			}
-			
-			public override MiningControlMessage from_json(string json, JsonSerializerOptions options = null) {
-				return JsonSerializer.Deserialize<MiningControlMessage>(json, options??defaultOptions);
-			}
-		}
-	}
+    
+    public record MiningControlMessage () {
+        public int motor_set_position_positive { get; set; }= 0;
+        public int motor_set_position_negative { get; set; }= 0;
+        public int motor_set_position_absolute { get; set; }= 0;
+        public bool motor_go_home { get; set; }= false;
+        public bool motor_stop { get; set; }= false;
+        public int linear_set_position_positive { get; set; }= 0;
+        public int linear_set_position_negative { get; set; }= 0;
+        public int linear_set_position_absolute { get; set; }= 0;
+        public bool linear_stop { get; set; }= false;
+        public ushort servo1_target { get; set; }= 0;
+        public ushort servo2_target { get; set; }= 0;
+        public bool probe_take_reading { get; set; }= false;
+        public bool overtravel { get; set; }= false;
+        public byte compartment { get; set; }= 0;
+    }
+    
+     namespace msg {
+        public class MiningControlMessage : BaseMessage {
+            
+            /** The path to the topic you are sending to. */
+            public override string topic { get; set; }= "";
+            /** The type of topic you are sending. */
+            public override string msgType { get; set; }= "rover2_control_interface/msg/MiningControlMessage";
+            public rover2_control_interface.MiningControlMessage data { get; set; }= new();
+            public override string to_json(JsonSerializerOptions options = null) {
+                return JsonSerializer.Serialize(this, options??defaultOptions);
+            }
+            
+            public override MiningControlMessage from_json(string json, JsonSerializerOptions options = null) {
+                return JsonSerializer.Deserialize<MiningControlMessage>(json, options??defaultOptions);
+            }
+        }
+    }
 }
 
 

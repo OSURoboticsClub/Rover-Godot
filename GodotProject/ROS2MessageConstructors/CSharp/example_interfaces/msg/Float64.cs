@@ -19,29 +19,31 @@ using Godot.Collections;
 using System.Linq;
 
 namespace ROS2Messages.example_interfaces{
-	/** <summary>This is an example message of using a primitive datatype, float64. If you want to test with this that's fine, but if you are deploying it into a system you should create a semantically meaningful message type. If you want to embed it in another message, use the primitive data type instead. </summary> */
-	public record Float64 () {
-		public double data { get; set; }= 0.0;
-	}
-	
-	 namespace msg {
-		/** <summary>This is an example message of using a primitive datatype, float64. If you want to test with this that's fine, but if you are deploying it into a system you should create a semantically meaningful message type. If you want to embed it in another message, use the primitive data type instead. </summary> */
-		public class Float64 : BaseMessage {
-			
-			/** <summary>The path to the topic you are sending to.</summary> */
-			public override string topic { get; set; }= "";
-			/** <summary>The type of topic you are sending.</summary> */
-			public override string msgType { get; set; }= "example_interfaces/msg/Float64";
-			public example_interfaces.Float64 data { get; set; }= new();
-			public override string to_json(JsonSerializerOptions options = null) {
-				return JsonSerializer.Serialize(this, options??defaultOptions);
-			}
-			
-			public override Float64 from_json(string json, JsonSerializerOptions options = null) {
-				return JsonSerializer.Deserialize<Float64>(json, options??defaultOptions);
-			}
-		}
-	}
+    /** This is an example message of using a primitive datatype, float64. If you want to test with this that's fine, but if you are deploying it into a system you should create a semantically meaningful message type. If you want to embed it in another message, use the primitive data type instead. */
+    
+    public record Float64 () {
+        public double data { get; set; }= 0.0;
+    }
+    
+     namespace msg {
+        /** This is an example message of using a primitive datatype, float64. If you want to test with this that's fine, but if you are deploying it into a system you should create a semantically meaningful message type. If you want to embed it in another message, use the primitive data type instead. */
+        
+        public class Float64 : BaseMessage {
+            
+            /** The path to the topic you are sending to. */
+            public override string topic { get; set; }= "";
+            /** The type of topic you are sending. */
+            public override string msgType { get; set; }= "example_interfaces/msg/Float64";
+            public example_interfaces.Float64 data { get; set; }= new();
+            public override string to_json(JsonSerializerOptions options = null) {
+                return JsonSerializer.Serialize(this, options??defaultOptions);
+            }
+            
+            public override Float64 from_json(string json, JsonSerializerOptions options = null) {
+                return JsonSerializer.Deserialize<Float64>(json, options??defaultOptions);
+            }
+        }
+    }
 }
 
 

@@ -21,31 +21,33 @@ using Godot.Collections;
 using System.Linq;
 
 namespace ROS2Messages.geometry_msgs{
-	/** <summary>This contains the position of a point in free space </summary> */
-	public record Point () {
-		public double x { get; set; }= 0.0;
-		public double y { get; set; }= 0.0;
-		public double z { get; set; }= 0.0;
-	}
-	
-	 namespace msg {
-		/** <summary>This contains the position of a point in free space </summary> */
-		public class PointMessage : BaseMessage {
-			
-			/** <summary>The path to the topic you are sending to.</summary> */
-			public override string topic { get; set; }= "";
-			/** <summary>The type of topic you are sending.</summary> */
-			public override string msgType { get; set; }= "geometry_msgs/msg/Point";
-			public geometry_msgs.Point data { get; set; }= new();
-			public override string to_json(JsonSerializerOptions options = null) {
-				return JsonSerializer.Serialize(this, options??defaultOptions);
-			}
-			
-			public override PointMessage from_json(string json, JsonSerializerOptions options = null) {
-				return JsonSerializer.Deserialize<PointMessage>(json, options??defaultOptions);
-			}
-		}
-	}
+    /** This contains the position of a point in free space */
+    
+    public record Point () {
+        public double x { get; set; }= 0.0;
+        public double y { get; set; }= 0.0;
+        public double z { get; set; }= 0.0;
+    }
+    
+     namespace msg {
+        /** This contains the position of a point in free space */
+        
+        public class Point : BaseMessage {
+            
+            /** The path to the topic you are sending to. */
+            public override string topic { get; set; }= "";
+            /** The type of topic you are sending. */
+            public override string msgType { get; set; }= "geometry_msgs/msg/Point";
+            public geometry_msgs.Point data { get; set; }= new();
+            public override string to_json(JsonSerializerOptions options = null) {
+                return JsonSerializer.Serialize(this, options??defaultOptions);
+            }
+            
+            public override Point from_json(string json, JsonSerializerOptions options = null) {
+                return JsonSerializer.Deserialize<Point>(json, options??defaultOptions);
+            }
+        }
+    }
 }
 
 

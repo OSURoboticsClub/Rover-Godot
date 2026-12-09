@@ -23,30 +23,32 @@ using Godot.Collections;
 using System.Linq;
 
 namespace ROS2Messages.std_msgs{
-	/** <summary>Standard metadata for higher-level stamped data types. This is generally used to communicate timestamped data in a particular coordinate frame. Two-integer timestamp that is expressed as seconds and nanoseconds. Transform frame with which this data is associated. </summary> */
-	public record Header () {
-		public builtin_interfaces.Time stamp { get; set; }= new();
-		public string frame_id { get; set; }= "";
-	}
-	
-	 namespace msg {
-		/** <summary>Standard metadata for higher-level stamped data types. This is generally used to communicate timestamped data in a particular coordinate frame. Two-integer timestamp that is expressed as seconds and nanoseconds. Transform frame with which this data is associated. </summary> */
-		public class Header : BaseMessage {
-			
-			/** <summary>The path to the topic you are sending to.</summary> */
-			public override string topic { get; set; }= "";
-			/** <summary>The type of topic you are sending.</summary> */
-			public override string msgType { get; set; }= "std_msgs/msg/Header";
-			public std_msgs.Header data { get; set; }= new();
-			public override string to_json(JsonSerializerOptions options = null) {
-				return JsonSerializer.Serialize(this, options??defaultOptions);
-			}
-			
-			public override Header from_json(string json, JsonSerializerOptions options = null) {
-				return JsonSerializer.Deserialize<Header>(json, options??defaultOptions);
-			}
-		}
-	}
+    /** Standard metadata for higher-level stamped data types. This is generally used to communicate timestamped data in a particular coordinate frame. Two-integer timestamp that is expressed as seconds and nanoseconds. Transform frame with which this data is associated. */
+    
+    public record Header () {
+        public builtin_interfaces.Time stamp { get; set; }= new();
+        public string frame_id { get; set; }= "";
+    }
+    
+     namespace msg {
+        /** Standard metadata for higher-level stamped data types. This is generally used to communicate timestamped data in a particular coordinate frame. Two-integer timestamp that is expressed as seconds and nanoseconds. Transform frame with which this data is associated. */
+        
+        public class Header : BaseMessage {
+            
+            /** The path to the topic you are sending to. */
+            public override string topic { get; set; }= "";
+            /** The type of topic you are sending. */
+            public override string msgType { get; set; }= "std_msgs/msg/Header";
+            public std_msgs.Header data { get; set; }= new();
+            public override string to_json(JsonSerializerOptions options = null) {
+                return JsonSerializer.Serialize(this, options??defaultOptions);
+            }
+            
+            public override Header from_json(string json, JsonSerializerOptions options = null) {
+                return JsonSerializer.Deserialize<Header>(json, options??defaultOptions);
+            }
+        }
+    }
 }
 
 

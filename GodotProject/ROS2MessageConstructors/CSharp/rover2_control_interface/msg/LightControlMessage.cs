@@ -19,29 +19,31 @@ using Godot.Collections;
 using System.Linq;
 
 namespace ROS2Messages.rover2_control_interface{
-	/** <summary>0 off, 1 infrared, 2 led </summary> */
-	public record LightControlMessage () {
-		public byte light_mode { get; set; }= 0;
-	}
-	
-	 namespace msg {
-		/** <summary>0 off, 1 infrared, 2 led </summary> */
-		public class LightControlMessage : BaseMessage {
-			
-			/** <summary>The path to the topic you are sending to.</summary> */
-			public override string topic { get; set; }= "";
-			/** <summary>The type of topic you are sending.</summary> */
-			public override string msgType { get; set; }= "rover2_control_interface/msg/LightControlMessage";
-			public rover2_control_interface.LightControlMessage data { get; set; }= new();
-			public override string to_json(JsonSerializerOptions options = null) {
-				return JsonSerializer.Serialize(this, options??defaultOptions);
-			}
-			
-			public override LightControlMessage from_json(string json, JsonSerializerOptions options = null) {
-				return JsonSerializer.Deserialize<LightControlMessage>(json, options??defaultOptions);
-			}
-		}
-	}
+    /** 0 off, 1 infrared, 2 led */
+    
+    public record LightControlMessage () {
+        public byte light_mode { get; set; }= 0;
+    }
+    
+     namespace msg {
+        /** 0 off, 1 infrared, 2 led */
+        
+        public class LightControlMessage : BaseMessage {
+            
+            /** The path to the topic you are sending to. */
+            public override string topic { get; set; }= "";
+            /** The type of topic you are sending. */
+            public override string msgType { get; set; }= "rover2_control_interface/msg/LightControlMessage";
+            public rover2_control_interface.LightControlMessage data { get; set; }= new();
+            public override string to_json(JsonSerializerOptions options = null) {
+                return JsonSerializer.Serialize(this, options??defaultOptions);
+            }
+            
+            public override LightControlMessage from_json(string json, JsonSerializerOptions options = null) {
+                return JsonSerializer.Deserialize<LightControlMessage>(json, options??defaultOptions);
+            }
+        }
+    }
 }
 
 

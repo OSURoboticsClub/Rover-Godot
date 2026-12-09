@@ -32,30 +32,32 @@ using Godot.Collections;
 using System.Linq;
 
 namespace ROS2Messages.geometry_msgs{
-	/** <summary>This represents a Polygon with reference coordinate frame and timestamp </summary> */
-	public record PolygonStamped () {
-		public std_msgs.Header header { get; set; }= new();
-		public Polygon polygon { get; set; }= new();
-	}
-	
-	 namespace msg {
-		/** <summary>This represents a Polygon with reference coordinate frame and timestamp </summary> */
-		public class PolygonStampedMessage : BaseMessage {
-			
-			/** <summary>The path to the topic you are sending to.</summary> */
-			public override string topic { get; set; }= "";
-			/** <summary>The type of topic you are sending.</summary> */
-			public override string msgType { get; set; }= "geometry_msgs/msg/PolygonStamped";
-			public geometry_msgs.PolygonStamped data { get; set; }= new();
-			public override string to_json(JsonSerializerOptions options = null) {
-				return JsonSerializer.Serialize(this, options??defaultOptions);
-			}
-			
-			public override PolygonStampedMessage from_json(string json, JsonSerializerOptions options = null) {
-				return JsonSerializer.Deserialize<PolygonStampedMessage>(json, options??defaultOptions);
-			}
-		}
-	}
+    /** This represents a Polygon with reference coordinate frame and timestamp */
+    
+    public record PolygonStamped () {
+        public std_msgs.Header header { get; set; }= new();
+        public Polygon polygon { get; set; }= new();
+    }
+    
+     namespace msg {
+        /** This represents a Polygon with reference coordinate frame and timestamp */
+        
+        public class PolygonStamped : BaseMessage {
+            
+            /** The path to the topic you are sending to. */
+            public override string topic { get; set; }= "";
+            /** The type of topic you are sending. */
+            public override string msgType { get; set; }= "geometry_msgs/msg/PolygonStamped";
+            public geometry_msgs.PolygonStamped data { get; set; }= new();
+            public override string to_json(JsonSerializerOptions options = null) {
+                return JsonSerializer.Serialize(this, options??defaultOptions);
+            }
+            
+            public override PolygonStamped from_json(string json, JsonSerializerOptions options = null) {
+                return JsonSerializer.Deserialize<PolygonStamped>(json, options??defaultOptions);
+            }
+        }
+    }
 }
 
 

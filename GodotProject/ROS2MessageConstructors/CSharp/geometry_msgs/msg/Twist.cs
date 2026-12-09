@@ -28,30 +28,32 @@ using Godot.Collections;
 using System.Linq;
 
 namespace ROS2Messages.geometry_msgs{
-	/** <summary>This expresses velocity in free space broken into its linear and angular parts. </summary> */
-	public record Twist () {
-		public Vector3 linear { get; set; }= new();
-		public Vector3 angular { get; set; }= new();
-	}
-	
-	 namespace msg {
-		/** <summary>This expresses velocity in free space broken into its linear and angular parts. </summary> */
-		public class TwistMessage : BaseMessage {
-			
-			/** <summary>The path to the topic you are sending to.</summary> */
-			public override string topic { get; set; }= "";
-			/** <summary>The type of topic you are sending.</summary> */
-			public override string msgType { get; set; }= "geometry_msgs/msg/Twist";
-			public geometry_msgs.Twist data { get; set; }= new();
-			public override string to_json(JsonSerializerOptions options = null) {
-				return JsonSerializer.Serialize(this, options??defaultOptions);
-			}
-			
-			public override TwistMessage from_json(string json, JsonSerializerOptions options = null) {
-				return JsonSerializer.Deserialize<TwistMessage>(json, options??defaultOptions);
-			}
-		}
-	}
+    /** This expresses velocity in free space broken into its linear and angular parts. */
+    
+    public record Twist () {
+        public Vector3 linear { get; set; }= new();
+        public Vector3 angular { get; set; }= new();
+    }
+    
+     namespace msg {
+        /** This expresses velocity in free space broken into its linear and angular parts. */
+        
+        public class Twist : BaseMessage {
+            
+            /** The path to the topic you are sending to. */
+            public override string topic { get; set; }= "";
+            /** The type of topic you are sending. */
+            public override string msgType { get; set; }= "geometry_msgs/msg/Twist";
+            public geometry_msgs.Twist data { get; set; }= new();
+            public override string to_json(JsonSerializerOptions options = null) {
+                return JsonSerializer.Serialize(this, options??defaultOptions);
+            }
+            
+            public override Twist from_json(string json, JsonSerializerOptions options = null) {
+                return JsonSerializer.Deserialize<Twist>(json, options??defaultOptions);
+            }
+        }
+    }
 }
 
 

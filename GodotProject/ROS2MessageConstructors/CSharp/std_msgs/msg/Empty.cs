@@ -17,27 +17,27 @@ using Godot.Collections;
 using System.Linq;
 
 namespace ROS2Messages.std_msgs{
-	
-	public record Empty () {
-	}
-	
-	 namespace msg {
-		public class Empty : BaseMessage {
-			
-			/** <summary>The path to the topic you are sending to.</summary> */
-			public override string topic { get; set; }= "";
-			/** <summary>The type of topic you are sending.</summary> */
-			public override string msgType { get; set; }= "std_msgs/msg/Empty";
-			public std_msgs.Empty data { get; set; }= new();
-			public override string to_json(JsonSerializerOptions options = null) {
-				return JsonSerializer.Serialize(this, options??defaultOptions);
-			}
-			
-			public override Empty from_json(string json, JsonSerializerOptions options = null) {
-				return JsonSerializer.Deserialize<Empty>(json, options??defaultOptions);
-			}
-		}
-	}
+    
+    public record Empty () {
+    }
+    
+     namespace msg {
+        public class Empty : BaseMessage {
+            
+            /** The path to the topic you are sending to. */
+            public override string topic { get; set; }= "";
+            /** The type of topic you are sending. */
+            public override string msgType { get; set; }= "std_msgs/msg/Empty";
+            public std_msgs.Empty data { get; set; }= new();
+            public override string to_json(JsonSerializerOptions options = null) {
+                return JsonSerializer.Serialize(this, options??defaultOptions);
+            }
+            
+            public override Empty from_json(string json, JsonSerializerOptions options = null) {
+                return JsonSerializer.Deserialize<Empty>(json, options??defaultOptions);
+            }
+        }
+    }
 }
 
 

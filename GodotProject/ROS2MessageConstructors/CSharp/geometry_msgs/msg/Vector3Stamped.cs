@@ -30,30 +30,32 @@ using Godot.Collections;
 using System.Linq;
 
 namespace ROS2Messages.geometry_msgs{
-	/** <summary>This represents a Vector3 with reference coordinate frame and timestamp Note that this follows vector semantics with it always anchored at the origin, so the rotational elements of a transform are the only parts applied when transforming. </summary> */
-	public record Vector3Stamped () {
-		public std_msgs.Header header { get; set; }= new();
-		public Vector3 vector { get; set; }= new();
-	}
-	
-	 namespace msg {
-		/** <summary>This represents a Vector3 with reference coordinate frame and timestamp Note that this follows vector semantics with it always anchored at the origin, so the rotational elements of a transform are the only parts applied when transforming. </summary> */
-		public class Vector3StampedMessage : BaseMessage {
-			
-			/** <summary>The path to the topic you are sending to.</summary> */
-			public override string topic { get; set; }= "";
-			/** <summary>The type of topic you are sending.</summary> */
-			public override string msgType { get; set; }= "geometry_msgs/msg/Vector3Stamped";
-			public geometry_msgs.Vector3Stamped data { get; set; }= new();
-			public override string to_json(JsonSerializerOptions options = null) {
-				return JsonSerializer.Serialize(this, options??defaultOptions);
-			}
-			
-			public override Vector3StampedMessage from_json(string json, JsonSerializerOptions options = null) {
-				return JsonSerializer.Deserialize<Vector3StampedMessage>(json, options??defaultOptions);
-			}
-		}
-	}
+    /** This represents a Vector3 with reference coordinate frame and timestamp Note that this follows vector semantics with it always anchored at the origin, so the rotational elements of a transform are the only parts applied when transforming. */
+    
+    public record Vector3Stamped () {
+        public std_msgs.Header header { get; set; }= new();
+        public Vector3 vector { get; set; }= new();
+    }
+    
+     namespace msg {
+        /** This represents a Vector3 with reference coordinate frame and timestamp Note that this follows vector semantics with it always anchored at the origin, so the rotational elements of a transform are the only parts applied when transforming. */
+        
+        public class Vector3Stamped : BaseMessage {
+            
+            /** The path to the topic you are sending to. */
+            public override string topic { get; set; }= "";
+            /** The type of topic you are sending. */
+            public override string msgType { get; set; }= "geometry_msgs/msg/Vector3Stamped";
+            public geometry_msgs.Vector3Stamped data { get; set; }= new();
+            public override string to_json(JsonSerializerOptions options = null) {
+                return JsonSerializer.Serialize(this, options??defaultOptions);
+            }
+            
+            public override Vector3Stamped from_json(string json, JsonSerializerOptions options = null) {
+                return JsonSerializer.Deserialize<Vector3Stamped>(json, options??defaultOptions);
+            }
+        }
+    }
 }
 
 

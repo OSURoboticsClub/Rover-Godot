@@ -20,30 +20,32 @@ using Godot.Collections;
 using System.Linq;
 
 namespace ROS2Messages.builtin_interfaces{
-	/** <summary>This message communicates ROS Time defined here: https://design.ros2.org/articles/clock_and_time.html The seconds component, valid over all int32 values. The nanoseconds component, valid in the range [0, 1e9), to be added to the seconds component. e.g. The time -1.7 seconds is represented as {sec: -2, nanosec: 3e8} The time 1.7 seconds is represented as {sec: 1, nanosec: 7e8} </summary> */
-	public record Time () {
-		public int sec { get; set; }= 0;
-		public uint nanosec { get; set; }= 0;
-	}
-	
-	 namespace msg {
-		/** <summary>This message communicates ROS Time defined here: https://design.ros2.org/articles/clock_and_time.html The seconds component, valid over all int32 values. The nanoseconds component, valid in the range [0, 1e9), to be added to the seconds component. e.g. The time -1.7 seconds is represented as {sec: -2, nanosec: 3e8} The time 1.7 seconds is represented as {sec: 1, nanosec: 7e8} </summary> */
-		public class Time : BaseMessage {
-			
-			/** <summary>The path to the topic you are sending to.</summary> */
-			public override string topic { get; set; }= "";
-			/** <summary>The type of topic you are sending.</summary> */
-			public override string msgType { get; set; }= "builtin_interfaces/msg/Time";
-			public builtin_interfaces.Time data { get; set; }= new();
-			public override string to_json(JsonSerializerOptions options = null) {
-				return JsonSerializer.Serialize(this, options??defaultOptions);
-			}
-			
-			public override Time from_json(string json, JsonSerializerOptions options = null) {
-				return JsonSerializer.Deserialize<Time>(json, options??defaultOptions);
-			}
-		}
-	}
+    /** This message communicates ROS Time defined here: https://design.ros2.org/articles/clock_and_time.html The seconds component, valid over all int32 values. The nanoseconds component, valid in the range [0, 1e9), to be added to the seconds component. e.g. The time -1.7 seconds is represented as {sec: -2, nanosec: 3e8} The time 1.7 seconds is represented as {sec: 1, nanosec: 7e8} */
+    
+    public record Time () {
+        public int sec { get; set; }= 0;
+        public uint nanosec { get; set; }= 0;
+    }
+    
+     namespace msg {
+        /** This message communicates ROS Time defined here: https://design.ros2.org/articles/clock_and_time.html The seconds component, valid over all int32 values. The nanoseconds component, valid in the range [0, 1e9), to be added to the seconds component. e.g. The time -1.7 seconds is represented as {sec: -2, nanosec: 3e8} The time 1.7 seconds is represented as {sec: 1, nanosec: 7e8} */
+        
+        public class Time : BaseMessage {
+            
+            /** The path to the topic you are sending to. */
+            public override string topic { get; set; }= "";
+            /** The type of topic you are sending. */
+            public override string msgType { get; set; }= "builtin_interfaces/msg/Time";
+            public builtin_interfaces.Time data { get; set; }= new();
+            public override string to_json(JsonSerializerOptions options = null) {
+                return JsonSerializer.Serialize(this, options??defaultOptions);
+            }
+            
+            public override Time from_json(string json, JsonSerializerOptions options = null) {
+                return JsonSerializer.Deserialize<Time>(json, options??defaultOptions);
+            }
+        }
+    }
 }
 
 

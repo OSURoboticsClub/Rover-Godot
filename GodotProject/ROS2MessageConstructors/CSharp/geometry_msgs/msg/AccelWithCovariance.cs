@@ -31,30 +31,32 @@ using Godot.Collections;
 using System.Linq;
 
 namespace ROS2Messages.geometry_msgs{
-	/** <summary>This expresses acceleration in free space with uncertainty. Row-major representation of the 6x6 covariance matrix The orientation parameters use a fixed-axis representation. In order, the parameters are: (x, y, z, rotation about X axis, rotation about Y axis, rotation about Z axis) </summary> */
-	public record AccelWithCovariance () {
-		public Accel accel { get; set; }= new();
-		public List<double> covariance { get; set; }= new();
-	}
-	
-	 namespace msg {
-		/** <summary>This expresses acceleration in free space with uncertainty. Row-major representation of the 6x6 covariance matrix The orientation parameters use a fixed-axis representation. In order, the parameters are: (x, y, z, rotation about X axis, rotation about Y axis, rotation about Z axis) </summary> */
-		public class AccelWithCovarianceMessage : BaseMessage {
-			
-			/** <summary>The path to the topic you are sending to.</summary> */
-			public override string topic { get; set; }= "";
-			/** <summary>The type of topic you are sending.</summary> */
-			public override string msgType { get; set; }= "geometry_msgs/msg/AccelWithCovariance";
-			public geometry_msgs.AccelWithCovariance data { get; set; }= new();
-			public override string to_json(JsonSerializerOptions options = null) {
-				return JsonSerializer.Serialize(this, options??defaultOptions);
-			}
-			
-			public override AccelWithCovarianceMessage from_json(string json, JsonSerializerOptions options = null) {
-				return JsonSerializer.Deserialize<AccelWithCovarianceMessage>(json, options??defaultOptions);
-			}
-		}
-	}
+    /** This expresses acceleration in free space with uncertainty. Row-major representation of the 6x6 covariance matrix The orientation parameters use a fixed-axis representation. In order, the parameters are: (x, y, z, rotation about X axis, rotation about Y axis, rotation about Z axis) */
+    
+    public record AccelWithCovariance () {
+        public Accel accel { get; set; }= new();
+        public List<double> covariance { get; set; }= new();
+    }
+    
+     namespace msg {
+        /** This expresses acceleration in free space with uncertainty. Row-major representation of the 6x6 covariance matrix The orientation parameters use a fixed-axis representation. In order, the parameters are: (x, y, z, rotation about X axis, rotation about Y axis, rotation about Z axis) */
+        
+        public class AccelWithCovariance : BaseMessage {
+            
+            /** The path to the topic you are sending to. */
+            public override string topic { get; set; }= "";
+            /** The type of topic you are sending. */
+            public override string msgType { get; set; }= "geometry_msgs/msg/AccelWithCovariance";
+            public geometry_msgs.AccelWithCovariance data { get; set; }= new();
+            public override string to_json(JsonSerializerOptions options = null) {
+                return JsonSerializer.Serialize(this, options??defaultOptions);
+            }
+            
+            public override AccelWithCovariance from_json(string json, JsonSerializerOptions options = null) {
+                return JsonSerializer.Deserialize<AccelWithCovariance>(json, options??defaultOptions);
+            }
+        }
+    }
 }
 
 

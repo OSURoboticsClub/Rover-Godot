@@ -41,30 +41,32 @@ using Godot.Collections;
 using System.Linq;
 
 namespace ROS2Messages.geometry_msgs{
-	/** <summary>This expresses an estimated pose with a reference coordinate frame and timestamp </summary> */
-	public record PoseWithCovarianceStamped () {
-		public std_msgs.Header header { get; set; }= new();
-		public PoseWithCovariance pose { get; set; }= new();
-	}
-	
-	 namespace msg {
-		/** <summary>This expresses an estimated pose with a reference coordinate frame and timestamp </summary> */
-		public class PoseWithCovarianceStampedMessage : BaseMessage {
-			
-			/** <summary>The path to the topic you are sending to.</summary> */
-			public override string topic { get; set; }= "";
-			/** <summary>The type of topic you are sending.</summary> */
-			public override string msgType { get; set; }= "geometry_msgs/msg/PoseWithCovarianceStamped";
-			public geometry_msgs.PoseWithCovarianceStamped data { get; set; }= new();
-			public override string to_json(JsonSerializerOptions options = null) {
-				return JsonSerializer.Serialize(this, options??defaultOptions);
-			}
-			
-			public override PoseWithCovarianceStampedMessage from_json(string json, JsonSerializerOptions options = null) {
-				return JsonSerializer.Deserialize<PoseWithCovarianceStampedMessage>(json, options??defaultOptions);
-			}
-		}
-	}
+    /** This expresses an estimated pose with a reference coordinate frame and timestamp */
+    
+    public record PoseWithCovarianceStamped () {
+        public std_msgs.Header header { get; set; }= new();
+        public PoseWithCovariance pose { get; set; }= new();
+    }
+    
+     namespace msg {
+        /** This expresses an estimated pose with a reference coordinate frame and timestamp */
+        
+        public class PoseWithCovarianceStamped : BaseMessage {
+            
+            /** The path to the topic you are sending to. */
+            public override string topic { get; set; }= "";
+            /** The type of topic you are sending. */
+            public override string msgType { get; set; }= "geometry_msgs/msg/PoseWithCovarianceStamped";
+            public geometry_msgs.PoseWithCovarianceStamped data { get; set; }= new();
+            public override string to_json(JsonSerializerOptions options = null) {
+                return JsonSerializer.Serialize(this, options??defaultOptions);
+            }
+            
+            public override PoseWithCovarianceStamped from_json(string json, JsonSerializerOptions options = null) {
+                return JsonSerializer.Deserialize<PoseWithCovarianceStamped>(json, options??defaultOptions);
+            }
+        }
+    }
 }
 
 

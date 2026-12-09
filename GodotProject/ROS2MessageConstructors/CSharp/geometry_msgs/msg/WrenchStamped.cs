@@ -37,30 +37,32 @@ using Godot.Collections;
 using System.Linq;
 
 namespace ROS2Messages.geometry_msgs{
-	/** <summary>A wrench with reference coordinate frame and timestamp </summary> */
-	public record WrenchStamped () {
-		public std_msgs.Header header { get; set; }= new();
-		public Wrench wrench { get; set; }= new();
-	}
-	
-	 namespace msg {
-		/** <summary>A wrench with reference coordinate frame and timestamp </summary> */
-		public class WrenchStampedMessage : BaseMessage {
-			
-			/** <summary>The path to the topic you are sending to.</summary> */
-			public override string topic { get; set; }= "";
-			/** <summary>The type of topic you are sending.</summary> */
-			public override string msgType { get; set; }= "geometry_msgs/msg/WrenchStamped";
-			public geometry_msgs.WrenchStamped data { get; set; }= new();
-			public override string to_json(JsonSerializerOptions options = null) {
-				return JsonSerializer.Serialize(this, options??defaultOptions);
-			}
-			
-			public override WrenchStampedMessage from_json(string json, JsonSerializerOptions options = null) {
-				return JsonSerializer.Deserialize<WrenchStampedMessage>(json, options??defaultOptions);
-			}
-		}
-	}
+    /** A wrench with reference coordinate frame and timestamp */
+    
+    public record WrenchStamped () {
+        public std_msgs.Header header { get; set; }= new();
+        public Wrench wrench { get; set; }= new();
+    }
+    
+     namespace msg {
+        /** A wrench with reference coordinate frame and timestamp */
+        
+        public class WrenchStamped : BaseMessage {
+            
+            /** The path to the topic you are sending to. */
+            public override string topic { get; set; }= "";
+            /** The type of topic you are sending. */
+            public override string msgType { get; set; }= "geometry_msgs/msg/WrenchStamped";
+            public geometry_msgs.WrenchStamped data { get; set; }= new();
+            public override string to_json(JsonSerializerOptions options = null) {
+                return JsonSerializer.Serialize(this, options??defaultOptions);
+            }
+            
+            public override WrenchStamped from_json(string json, JsonSerializerOptions options = null) {
+                return JsonSerializer.Deserialize<WrenchStamped>(json, options??defaultOptions);
+            }
+        }
+    }
 }
 
 

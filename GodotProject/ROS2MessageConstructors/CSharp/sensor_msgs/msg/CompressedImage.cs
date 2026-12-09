@@ -27,34 +27,36 @@ using Godot.Collections;
 using System.Linq;
 
 namespace ROS2Messages.sensor_msgs{
-	/** <summary>This message contains a compressed image. </summary> */
-	public record CompressedImage () {
-		/** <summary>Header timestamp should be acquisition time of image</summary> */
-		public std_msgs.Header header { get; set; }= new();
-		/** <summary>Specifies the format of the data</summary> */
-		public string format { get; set; }= "";
-		/** <summary>Compressed image buffer</summary> */
-		public List<byte> data { get; set; }= new();
-	}
-	
-	 namespace msg {
-		/** <summary>This message contains a compressed image. </summary> */
-		public class CompressedImage : BaseMessage {
-			
-			/** <summary>The path to the topic you are sending to.</summary> */
-			public override string topic { get; set; }= "";
-			/** <summary>The type of topic you are sending.</summary> */
-			public override string msgType { get; set; }= "sensor_msgs/msg/CompressedImage";
-			public sensor_msgs.CompressedImage data { get; set; }= new();
-			public override string to_json(JsonSerializerOptions options = null) {
-				return JsonSerializer.Serialize(this, options??defaultOptions);
-			}
-			
-			public override CompressedImage from_json(string json, JsonSerializerOptions options = null) {
-				return JsonSerializer.Deserialize<CompressedImage>(json, options??defaultOptions);
-			}
-		}
-	}
+    /** This message contains a compressed image. */
+    
+    public record CompressedImage () {
+        /** Header timestamp should be acquisition time of image */
+        public std_msgs.Header header { get; set; }= new();
+        /** Specifies the format of the data */
+        public string format { get; set; }= "";
+        /** Compressed image buffer */
+        public List<byte> data { get; set; }= new();
+    }
+    
+     namespace msg {
+        /** This message contains a compressed image. */
+        
+        public class CompressedImage : BaseMessage {
+            
+            /** The path to the topic you are sending to. */
+            public override string topic { get; set; }= "";
+            /** The type of topic you are sending. */
+            public override string msgType { get; set; }= "sensor_msgs/msg/CompressedImage";
+            public sensor_msgs.CompressedImage data { get; set; }= new();
+            public override string to_json(JsonSerializerOptions options = null) {
+                return JsonSerializer.Serialize(this, options??defaultOptions);
+            }
+            
+            public override CompressedImage from_json(string json, JsonSerializerOptions options = null) {
+                return JsonSerializer.Deserialize<CompressedImage>(json, options??defaultOptions);
+            }
+        }
+    }
 }
 
 

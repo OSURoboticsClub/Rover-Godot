@@ -20,26 +20,26 @@ using System.Linq;
 namespace ROS2Messages.std_srvs.srv;
 
 public class Empty : BaseService {
-	public record Request () {
-	}
-	
-	public record Response () {
-	}
-	
-	
-	/** <summary>The path to the service you are sending to.</summary> */
-	public override string service { get; set; }= "";
-	/** <summary>The type of service you are sending.</summary> */
-	public override string srvType { get; set; }= "std_srvs/srv/Empty";
-	public Request request { get; set; }= null;
-	public Response response { get; set; }= null;
-	public override string to_json(JsonSerializerOptions options = null) {
-		return JsonSerializer.Serialize(this, options??defaultOptions);
-	}
-	
-	public override Empty from_json(string json, JsonSerializerOptions options = null) {
-		return JsonSerializer.Deserialize<Empty>(json, options??defaultOptions);
-	}
+    public record Request () {
+    }
+    
+    public record Response () {
+    }
+    
+    
+    /** The path to the service you are sending to. */
+    public override string service { get; set; }= "";
+    /** The type of service you are sending. */
+    public override string srvType { get; set; }= "std_srvs/srv/Empty";
+    public Request request { get; set; }= null;
+    public Response response { get; set; }= null;
+    public override string to_json(JsonSerializerOptions options = null) {
+        return JsonSerializer.Serialize(this, options??defaultOptions);
+    }
+    
+    public override Empty from_json(string json, JsonSerializerOptions options = null) {
+        return JsonSerializer.Deserialize<Empty>(json, options??defaultOptions);
+    }
 }
 
 

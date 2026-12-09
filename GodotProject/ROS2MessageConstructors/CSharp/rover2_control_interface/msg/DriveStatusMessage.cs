@@ -30,39 +30,39 @@ using Godot.Collections;
 using System.Linq;
 
 namespace ROS2Messages.rover2_control_interface{
-	
-	public record DriveStatusMessage () {
-		public bool first_motor_connected { get; set; }= false;
-		public bool second_motor_connected { get; set; }= false;
-		public bool third_motor_connected { get; set; }= false;
-		public float first_motor_current { get; set; }= 0.0f;
-		public float second_motor_current { get; set; }= 0.0f;
-		public float third_motor_current { get; set; }= 0.0f;
-		public bool first_motor_fault { get; set; }= false;
-		public bool second_motor_fault { get; set; }= false;
-		public bool third_motor_fault { get; set; }= false;
-		public float first_motor_temp { get; set; }= 0.0f;
-		public float second_motor_temp { get; set; }= 0.0f;
-		public float third_motor_temp { get; set; }= 0.0f;
-	}
-	
-	 namespace msg {
-		public class DriveStatusMessage : BaseMessage {
-			
-			/** <summary>The path to the topic you are sending to.</summary> */
-			public override string topic { get; set; }= "";
-			/** <summary>The type of topic you are sending.</summary> */
-			public override string msgType { get; set; }= "rover2_control_interface/msg/DriveStatusMessage";
-			public rover2_control_interface.DriveStatusMessage data { get; set; }= new();
-			public override string to_json(JsonSerializerOptions options = null) {
-				return JsonSerializer.Serialize(this, options??defaultOptions);
-			}
-			
-			public override DriveStatusMessage from_json(string json, JsonSerializerOptions options = null) {
-				return JsonSerializer.Deserialize<DriveStatusMessage>(json, options??defaultOptions);
-			}
-		}
-	}
+    
+    public record DriveStatusMessage () {
+        public bool first_motor_connected { get; set; }= false;
+        public bool second_motor_connected { get; set; }= false;
+        public bool third_motor_connected { get; set; }= false;
+        public float first_motor_current { get; set; }= 0.0f;
+        public float second_motor_current { get; set; }= 0.0f;
+        public float third_motor_current { get; set; }= 0.0f;
+        public bool first_motor_fault { get; set; }= false;
+        public bool second_motor_fault { get; set; }= false;
+        public bool third_motor_fault { get; set; }= false;
+        public float first_motor_temp { get; set; }= 0.0f;
+        public float second_motor_temp { get; set; }= 0.0f;
+        public float third_motor_temp { get; set; }= 0.0f;
+    }
+    
+     namespace msg {
+        public class DriveStatusMessage : BaseMessage {
+            
+            /** The path to the topic you are sending to. */
+            public override string topic { get; set; }= "";
+            /** The type of topic you are sending. */
+            public override string msgType { get; set; }= "rover2_control_interface/msg/DriveStatusMessage";
+            public rover2_control_interface.DriveStatusMessage data { get; set; }= new();
+            public override string to_json(JsonSerializerOptions options = null) {
+                return JsonSerializer.Serialize(this, options??defaultOptions);
+            }
+            
+            public override DriveStatusMessage from_json(string json, JsonSerializerOptions options = null) {
+                return JsonSerializer.Deserialize<DriveStatusMessage>(json, options??defaultOptions);
+            }
+        }
+    }
 }
 
 

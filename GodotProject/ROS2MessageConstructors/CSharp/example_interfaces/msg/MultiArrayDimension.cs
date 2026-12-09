@@ -21,34 +21,36 @@ using Godot.Collections;
 using System.Linq;
 
 namespace ROS2Messages.example_interfaces{
-	/** <summary>This is an example of using complex datatypes. It is not recommended to use directly. To use a similar datastruct please define a custom message with appropriate semantic meaning. </summary> */
-	public record MultiArrayDimension () {
-		/** <summary>label of given dimension</summary> */
-		public string label { get; set; }= "";
-		/** <summary>size of given dimension (in type units)</summary> */
-		public uint size { get; set; }= 0;
-		/** <summary>stride of given dimension</summary> */
-		public uint stride { get; set; }= 0;
-	}
-	
-	 namespace msg {
-		/** <summary>This is an example of using complex datatypes. It is not recommended to use directly. To use a similar datastruct please define a custom message with appropriate semantic meaning. </summary> */
-		public class MultiArrayDimension : BaseMessage {
-			
-			/** <summary>The path to the topic you are sending to.</summary> */
-			public override string topic { get; set; }= "";
-			/** <summary>The type of topic you are sending.</summary> */
-			public override string msgType { get; set; }= "example_interfaces/msg/MultiArrayDimension";
-			public example_interfaces.MultiArrayDimension data { get; set; }= new();
-			public override string to_json(JsonSerializerOptions options = null) {
-				return JsonSerializer.Serialize(this, options??defaultOptions);
-			}
-			
-			public override MultiArrayDimension from_json(string json, JsonSerializerOptions options = null) {
-				return JsonSerializer.Deserialize<MultiArrayDimension>(json, options??defaultOptions);
-			}
-		}
-	}
+    /** This is an example of using complex datatypes. It is not recommended to use directly. To use a similar datastruct please define a custom message with appropriate semantic meaning. */
+    
+    public record MultiArrayDimension () {
+        /** label of given dimension */
+        public string label { get; set; }= "";
+        /** size of given dimension (in type units) */
+        public uint size { get; set; }= 0;
+        /** stride of given dimension */
+        public uint stride { get; set; }= 0;
+    }
+    
+     namespace msg {
+        /** This is an example of using complex datatypes. It is not recommended to use directly. To use a similar datastruct please define a custom message with appropriate semantic meaning. */
+        
+        public class MultiArrayDimension : BaseMessage {
+            
+            /** The path to the topic you are sending to. */
+            public override string topic { get; set; }= "";
+            /** The type of topic you are sending. */
+            public override string msgType { get; set; }= "example_interfaces/msg/MultiArrayDimension";
+            public example_interfaces.MultiArrayDimension data { get; set; }= new();
+            public override string to_json(JsonSerializerOptions options = null) {
+                return JsonSerializer.Serialize(this, options??defaultOptions);
+            }
+            
+            public override MultiArrayDimension from_json(string json, JsonSerializerOptions options = null) {
+                return JsonSerializer.Deserialize<MultiArrayDimension>(json, options??defaultOptions);
+            }
+        }
+    }
 }
 
 
