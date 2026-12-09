@@ -1,4 +1,4 @@
-
+from . import createComment
 disallowedVarCharacters = {"=": "_EQUALS_", "+": "_PLUS_", "-":"_"}
 
 class CSVar():
@@ -18,11 +18,8 @@ class CSVar():
         return name
     def definition_string(self, public :bool = True, jsonSerializable = True, getSet = True, override = False):
         """Returns a string that string that represents the definition of this variable in CSharp """
-        returnValue = ""
+        returnValue = createComment(self.docs)
         name = CSVar.legal_name(self.name)
-
-        if(self.docs != ""):
-            returnValue += f"/** <summary>{self.docs}</summary> */\n"
         
         if(jsonSerializable and name!=self.name): returnValue += f"[JsonPropertyName(\"{self.name}\")]\n"
         if(public): returnValue += "public "

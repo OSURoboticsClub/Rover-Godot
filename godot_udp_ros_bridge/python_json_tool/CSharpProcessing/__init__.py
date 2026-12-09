@@ -1,8 +1,10 @@
 def tabs(num : int):
     v = ""
     for i in range(num):
-        v+= "\t"
+        v+= "    "
     return v
+from CSharpProcessing.CSComponenets import createComment
+
 from enum import Enum
 
 class msgType(Enum):

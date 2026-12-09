@@ -1,4 +1,4 @@
-from . import ROS2CSharpBase, CSRecord, msgType, CSVar
+from . import ROS2CSharpBase, CSRecord, msgType, CSVar, createComment
 import json
 class ROS2CSharpMessage(ROS2CSharpBase):
     def generate_json_serializable_message(self, 
@@ -30,7 +30,7 @@ class ROS2CSharpMessage(ROS2CSharpBase):
             "data": self.simplifyLineData(nested_data)
         })
 
-        if(comment != ""): comment = f"/** <summary>{comment}</summary> */"
+        if(comment != ""): comment = createComment(comment)
 
         record, _ = CSRecord(className).fromLines(line_data, [])
 

@@ -1,4 +1,4 @@
-from . import ROS2CSharpBase, CSRecord, msgType
+from . import ROS2CSharpBase, CSRecord, msgType, createComment
 import json
 class ROS2CSharpService(ROS2CSharpBase):
 
@@ -14,7 +14,7 @@ class ROS2CSharpService(ROS2CSharpBase):
         _, reqRecords = CSRecord("Request").fromLines(request_data, [])
         _, respRecords = CSRecord("Response").fromLines(response_data, [])
     
-        if(comment != ""): comment = f"/** <summary>{comment}</summary> */"
+        comment = createComment(comment)
 
         jsonClass = self.generate_json_serializable_class(className, msgType.SERVICE, srv, reqRecords + respRecords, comment)
 

@@ -1,4 +1,4 @@
-from . import ROS2CSharpBase, CSRecord, msgType, CSFunction
+from . import ROS2CSharpBase, CSRecord, msgType, CSFunction, createComment
 import json
 class ROS2CSharpAction(ROS2CSharpBase):
     def createActionFile(self, lines:list[str], className : str, srv : str, namespace : str = "", comment : str = "") -> str:
@@ -31,7 +31,7 @@ class ROS2CSharpAction(ROS2CSharpBase):
             override=True
         )
     
-        if(comment != ""): comment = f"/** <summary>{comment}</summary> */"
+        comment = createComment(comment)
 
         jsonClass = self.generate_json_serializable_class(className, 
                                                           msgType.ACTION, 

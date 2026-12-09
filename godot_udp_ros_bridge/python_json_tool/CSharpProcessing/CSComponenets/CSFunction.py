@@ -1,4 +1,4 @@
-from . import CSVar
+from . import CSVar, createComment
 
 class CSFunction():
     def __init__(self, type:str, name:str, args:list[CSVar]=[], content:str = "", docs : str = "", override = False):
@@ -10,10 +10,9 @@ class CSFunction():
         self.override = override
     def definition_string(self, public = True):
         """Returns a string representing the definition of this function"""
-        returnString = ""
+        returnString = createComment(self.docs)
 
-        if(self.docs != ""):
-            returnString += f"/** <summary>{self.docs}</summary> */\n"
+        returnString += self.docs
         # Is it public?
         if(public): returnString += "public "
         else: returnString += "private "
