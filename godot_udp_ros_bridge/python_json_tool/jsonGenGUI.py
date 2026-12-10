@@ -41,13 +41,14 @@ class JsonGenGUI:
         self.jsonButton.clicked.connect(self.on_json_button_clicked)
         self.csButton.clicked.connect(self.on_cs_button_clicked)
 
-        self.dir_button = QPushButton("Select Directory to save JSON...")
+        self.dir_button = QPushButton("Select Directory to save Messages...")
         self.dir_button.clicked.connect(self.select_directory)
         
         top_layout.addWidget(self.main_label)
+        top_layout.addWidget(self.dir_button)
         top_layout.addWidget(self.jsonButton)
         top_layout.addWidget(self.csButton)
-        top_layout.addWidget(self.dir_button)
+        
         
 
         top_layout.addStretch()
