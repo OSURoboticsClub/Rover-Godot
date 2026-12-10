@@ -12,7 +12,11 @@ Run `dotnet --list-sdks` in the terminal to make sure that you installed correct
 ## Step Three:
 Create a .vscode/launch.json, change the value of "program" to the path to your .Net godot executable
 {
-    "version": "0.2.0",
+    "version": "0.2.0
+
+",
+
+
     "configurations": [
         {
             "name": "Play",

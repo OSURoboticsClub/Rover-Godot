@@ -25,9 +25,7 @@ public class CameraEntry
 
 
 /** Code generated partially by Gemini */
-/// <summary>
-/// A TextureRect nodew for connecting to H265 encoded GStreamstream, reading it and displaying it as a texture on itself
-/// </summary>
+/** A TextureRect nodew for connecting to H265 encoded GStreamstream, reading it and displaying it as a texture on itself */
 public partial class GodotCameraStream : TextureRect
 {
     private Pipeline _pipeline;
@@ -49,9 +47,7 @@ public partial class GodotCameraStream : TextureRect
     private readonly object _bufferLock = new object();
     byte[] _frameBuffer;
 
-    /// <summary>
-    /// A list of all CameraEntries that we want to listen to on the robot (In order of how they appear on the dropdown)
-    /// </summary>
+    /** A list of all CameraEntries that we want to listen to on the robot (In order of how they appear on the dropdown) */
     public static List<CameraEntry> cameraPortMap = new List<CameraEntry>()
     {
         new CameraEntry("IR",            42073, "30/1", "chassis_gimbal"), //0
@@ -67,9 +63,7 @@ public partial class GodotCameraStream : TextureRect
     public static string ToggleServiceName(CameraEntry entry) => $"/{entry.serviceNamespace}/toggle_camera";
 
     
-    /// <summary>
-    /// Setup the image and texture, GST, and the delegate variables for reading current size when not on main thread
-    /// </summary>
+    /** Setup the image and texture, GST, and the delegate variables for reading current size when not on main thread */
     public override void _Ready()
     {
         // Initialize GStreamer
@@ -84,10 +78,11 @@ public partial class GodotCameraStream : TextureRect
 
         _frameBuffer = new byte[Width * Height * 3];
     }
-    /// <summary>
-    /// Check whether a timeout has occured
-    /// </summary>
-    /// <param name="delta"></param>
+    /**
+     * Check whether a timeout has occured
+     * 
+     * @param delta
+     */
     public override void _Process(double delta)
     {
         if(_pipeline == null) return;
@@ -101,10 +96,11 @@ public partial class GodotCameraStream : TextureRect
             Texture = _texture;
         }
     }
-    /// <summary>
-    /// Starts a GStreamer to listen to a given CameraEntry
-    /// </summary>
-    /// <param name="camera">  </param>
+    /**
+     * Starts a GStreamer to listen to a given CameraEntry
+     * 
+     * @param camera
+     */
     public virtual void StartStream(CameraEntry camera)
     {
         // If another pipeline is currently running, kill it
@@ -161,11 +157,12 @@ public partial class GodotCameraStream : TextureRect
     }
     
     
-    /// <summary>
-    /// On recieving a new GSTreamer sample, update the texture
-    /// </summary>
-    /// <param name="sender"></param>
-    /// <param name="args"></param>
+    /**
+     * On recieving a new GSTreamer sample, update the texture
+     * 
+     * @param sender
+     * @param args
+     */
     private void OnNewSample(object sender, NewSampleArgs args)
     {
         var sink = (AppSink)sender;
@@ -192,9 +189,7 @@ public partial class GodotCameraStream : TextureRect
         buffer.Unmap(mapInfo);
     }
 
-    /// <summary>
-    /// Loads the current _frameBuffer as a texture on the node
-    /// </summary>
+    /** Loads the current _frameBuffer as a texture on the node */
     private void UpdateTextureDeferred()
     {
         if (!IsInsideTree() || _texture == null) return;
@@ -208,9 +203,7 @@ public partial class GodotCameraStream : TextureRect
         } else _texture.Update(_image);
     }
     
-    /// <summary>
-    /// Kills the current pipeline
-    /// </summary>
+    /** Kills the current pipeline */
     public void StopGStreamer()
     {
         if (_pipeline != null)
@@ -222,9 +215,7 @@ public partial class GodotCameraStream : TextureRect
             
         }
     }
-    /// <summary>
-    /// Kill the gstreamer on program exit (or scene exit)
-    /// </summary>
+    /** Kill the gstreamer on program exit (or scene exit) */
     public override void _ExitTree()
     {
         StopGStreamer();

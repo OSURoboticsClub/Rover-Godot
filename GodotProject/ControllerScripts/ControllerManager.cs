@@ -1,6 +1,7 @@
 using Godot;
 using Newtonsoft.Json.Linq;
 using System;
+using System.Collections.Generic;
 using System.Diagnostics;
 using System.Linq;
 
@@ -25,13 +26,14 @@ public partial class ControllerManager : Node
     public float publishRate = 1f/30f; // 30 hz
 
     bool useChassisPanTilt = false;
-    private JObject driveMessage = [];
+    private ROS2Messages.geometry_msgs.msg.TwistMessage driveMessage = new();
 
-    private JObject tiltMessage = [];
+    private ROS2Messages.rover2_control_interface.msg.OdrivePanTiltControlMessage tiltMessage = new();
 
-    private JObject joyMessage = [];
+    private ROS2Messages.sensor_msgs.msg.Joy joyMessage = new();
 
-    private JObject joy2Message = [];
+    private ROS2Messages.sensor_msgs.msg.Joy joy1Message = new();
+    private ROS2Messages.sensor_msgs.msg.Joy joy2Message = new();
 
     [ExportCategory("UI Elements")]
     [Export] public NodePath modeButtonPath;
@@ -148,33 +150,41 @@ public partial class ControllerManager : Node
 
         if(rightJoystickButton)
         {
-            float[] axes = new float[]{
+            List<float> axes = new List<float>{
                 0.0f
             };
-            int[] buttons = new int[]{
+            List<int> buttons = new List<int>{
                 0,0,0,0,0,0,0,0,0,0,0
             };
 
-            joy2Message = new()
+            joy1Message = new()
             {
-                {"topic", "joy"},
-                {"msgType", "sensor_msgs/msg/Joy"},
+                topic = "joy",
+                data = new()
                 {
-                    "data", new JObject
-                    {
-                        {"axes", new JArray(axes)},
-                        {"buttons", new JArray(buttons)}
-                    }
+                    axes = axes,
+                    buttons = buttons
                 }
+                
             };
-            UdpController.inst.PublishMessage(joy2Message.ToString());
+             
+            UdpController.inst.PublishMessage(joy1Message);
 
-            buttons = new int[]{
+            buttons = new List<int>{
                 0,0,0,0,0,0,0,0,1,0,0
             };
-            joy2Message["topic"] = "joy2";
-            joy2Message["data"]["buttons"] = new JArray(buttons);
-            UdpController.inst.PublishMessage(joy2Message.ToString());
+            joy1Message = new()
+            {
+                topic = "joy2",
+                data = new()
+                {
+                    axes = axes,
+                    buttons = buttons
+                }
+                
+            };
+             
+            UdpController.inst.PublishMessage(joy1Message);
         }
     }
 
@@ -264,34 +274,24 @@ public partial class ControllerManager : Node
         }
         driveSpeed = driveSpeedSliders[0].Value;
 
-        driveMessage = new JObject
+        driveMessage = new()
         {
-            { "topic", "cmd_vel" },
-            { "msgType", "geometry_msgs/msg/Twist" },
-            {
-                "data", new JObject
-                {
-                    {
-                        "linear", new JObject
-                        {
-                            {"x", leftJoy.Y * driveSpeed},
-                            {"y", 0.0},
-                            {"z", 0.0}
-                        }
-                    },
-                    {
-                        "angular", new JObject
-                        {
-                            {"x", 0.0},
-                            {"y", 0.0},
-                            {"z", rightJoy.X * driveSpeed * -1}
-                        }
-                    }
-                }
-            }
+          topic = "cmd_vel",
+          data = new()
+          {
+              linear = new()
+              {
+                  x = leftJoy.Y * driveSpeed
+              },
+              angular = new()
+              {
+                  z = rightJoy.X * driveSpeed * -1
+              }
+              
+          }  
         };
 
-        UdpController.inst.PublishMessage(driveMessage.ToString());
+        UdpController.inst.PublishMessage(driveMessage);
 
         if(select)
         {
@@ -308,53 +308,44 @@ public partial class ControllerManager : Node
             float yaw = ((buttonWest ? 1.0f : 0.0f) - (buttonEast ? 1.0f : 0.0f)) + ((leftShoulder ? 1.0f : 0.0f) - (rightShoulder ? 1.0f : 0.0f));
             float pitch = (buttonNorth ? 1.0f : 0.0f) - (buttonSouth ? 1.0f : 0.0f);
             float roll = (dpadEast ? 1.0f : 0.0f) - (dpadWest ? 1.0f : 0.0f);
-            tiltMessage = new JObject
+            tiltMessage = new()
             {
-                {"topic", useChassisPanTilt ? "chassis_pan_tilt/control" : "tower_gimbal/control"},
+                topic = useChassisPanTilt ? "chassis_pan_tilt/control" : "tower_gimbal/control",
+                data = new()
                 {
-                    "data", new JObject
-                    {
-                        {"go_home", start},
-                        {"is_angle", false},
-                        {"stabalize", false},
-                        {"yaw", gimbalSpeedScale * yaw},
-                        {"pitch", gimbalSpeedScale * pitch},
-                        {"roll", gimbalSpeedScale * roll}
-                    }
+                    go_home = start,
+                    is_angle = false,
+                    stabalize = false,
+                    yaw = (float) gimbalSpeedScale * yaw,
+                    pitch = (float) gimbalSpeedScale * pitch,
+                    roll = (float) gimbalSpeedScale * roll
                 }
             };
-            UdpController.inst.PublishMessage(tiltMessage.ToString());
+            
+            UdpController.inst.PublishMessage(tiltMessage);
         }
 
         if(dpadNorth)
         {
-            JObject msg = new JObject
+            new ROS2Messages.std_msgs.msg.UInt8
             {
-                {"topic", "/tower/light/control"},
-                {"msgType", "std_msgs/msg/UInt8"},
+                topic = "/tower/light/control",
+                data = new()
                 {
-                    "data", new JObject
-                    {
-                        {"data", 2}
-                    }
+                    data = 2
                 }
-            };
-            UdpController.inst.PublishMessage(msg.ToString());
+            }.publish();
         }
         else if(dpadSouth)
         {
-            JObject msg = new JObject
+            new ROS2Messages.std_msgs.msg.UInt8
             {
-                {"topic", "/tower/light/control"},
-                {"msgType", "std_msgs/msg/UInt8"},
+                topic = "/tower/light/control",
+                data = new()
                 {
-                    "data", new JObject
-                    {
-                        {"data", 0}
-                    }
+                    data = 0
                 }
-            };
-            UdpController.inst.PublishMessage(msg.ToString());
+            }.publish();
         }
     }
 
@@ -394,34 +385,31 @@ public partial class ControllerManager : Node
 
         // we add the very tiny float because if we sending a 0 joint velocity for every joint after switching controllers
         // and moving, the arm would rapidly swing back to the pose the original controller put it in
-        float[] axes = new float[] {
+        List<float> axes = new() {
             -leftJoy.X * (float)armSpeed, leftJoy.Y * (float)armSpeed, leftTrigger * (float)armSpeed,
             -rightJoy.X * (float)armSpeed, rightJoy.Y * (float)armSpeed, rightTrigger * (float)armSpeed,
             ((dpadEast ? 1.0f : 0.0f) * (float)armSpeed) - ((dpadWest ? 1.0f : 0.0f) * (float)armSpeed + 0.0000000000001f),
             ((dpadNorth ? 1.0f : 0.0f) * (float)armSpeed) - ((dpadSouth ? 1.0f : 0.0f) * (float)armSpeed)
         };
 
-        int[] buttons = new int[] {
+        List<int> buttons = new() {
             buttonSouth ? 1 : 0, buttonEast ? 1 : 0, buttonWest ? 1 : 0, buttonNorth ? 1 : 0,
             0, 0,
             start ? 1 : 0, select ? 1 : 0,
             0, 0, rightShoulder ? 1 : 0, leftShoulder ? 1 : 0, leftShoulder ? 1 : 0,
         };
 
-        joyMessage = new JObject
+        joyMessage = new()
         {
-            {"topic", "joy"},
-            {"msgType", "sensor_msgs/msg/Joy"},
+            topic = "joy",
+            data = new()
             {
-                "data", new JObject
-                {
-                    {"axes", new JArray(axes)},
-                    {"buttons", new JArray(buttons)},
-                }
+                axes = axes,
+                buttons = buttons
             }
         };
 
-        UdpController.inst.PublishMessage(joyMessage.ToString());
+        UdpController.inst.PublishMessage(joyMessage);
     }
 
     /**

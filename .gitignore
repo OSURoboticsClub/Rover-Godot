@@ -9,7 +9,17 @@ GodotProject/.vscode/launch.json
 #   ROS package sources under ros2_ws/src/ and godot_udp_ros_bridge/
 
 .vscode/
+.venv/
 /Screenshots/
+
+# ROS 2 / colcon generated output. Keep source packages tracked.
+/ros2_ws/build/
+/ros2_ws/install/
+/ros2_ws/log/
+/godot_udp_ros_bridge/build/
+/godot_udp_ros_bridge/install/
+/godot_udp_ros_bridge/log/
+
 # Unity generated folders
 /[Ll]ibrary/
 /[Tt]emp/
@@ -80,13 +90,8 @@ Player-prev.log
 /[Aa]ssets/[Ss]treamingAssets/aa.meta
 /[Aa]ssets/[Ss]treamingAssets/aa/
 
-# ROS 2 / colcon generated output. Keep source packages tracked.
-/ros2_ws/build/
-/ros2_ws/install/
-/ros2_ws/log/
-/godot_udp_ros_bridge/build/
-/godot_udp_ros_bridge/install/
-/godot_udp_ros_bridge/log/
+
+
 log/latest
 log/latest_build
 .colcon/
@@ -112,4 +117,3 @@ Thumbs.db
 Science_Python_UI/build
 Science_Python_UI/log
 Science_Python_UI/install
-
