@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://dt22yhohwcpqd"]
+
+[ext_resource type="Script" uid="uid://3kowf2j8y3qa" path="res://TestingSuite/test.cs" id="1_ouyns"]
+
+[node name="Test" type="Control" unique_id=1709504961]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -182.0
+offset_right = -182.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ouyns")
+
+[node name="SubscribeTestButton" type="Button" parent="." unique_id=357785150]
+layout_mode = 0
+offset_left = 592.0
+offset_top = 334.0
+offset_right = 858.0
+offset_bottom = 429.0
+text = "Subscribtion Bridge Test"
+
+[node name="PublishTestButton" type="Button" parent="." unique_id=1213775227]
+layout_mode = 0
+offset_left = 220.0
+offset_top = 124.0
+offset_right = 486.0
+offset_bottom = 219.0
+text = "Publish Message Bridge Test"
+
+[node name="ServiceTestButton" type="Button" parent="." unique_id=1248793498]
+layout_mode = 0
+offset_left = 603.0
+offset_top = 128.0
+offset_right = 869.0
+offset_bottom = 223.0
+text = "Service Bridge Test"
+
+[node name="ActionTestButton" type="Button" parent="." unique_id=1512982570]
+layout_mode = 0
+offset_left = 1033.0
+offset_top = 132.0
+offset_right = 1299.0
+offset_bottom = 227.0
+text = "Action Bridge Test"

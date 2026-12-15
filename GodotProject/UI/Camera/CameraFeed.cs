@@ -8,10 +8,10 @@ using System.ComponentModel;
 using System.Runtime.InteropServices;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
+using ROS2Messages.std_srvs.srv;
+using static ROS2Messages.std_srvs.srv.SetBool;
 /** Code generated partially by Gemini */
-/// <summary>
-/// A CameraStream variant for reading from Gstreamer, with additional functionality for the CameraFeed scene, like switching streams, pausing, and taking photos
-/// </summary>
+/** A CameraStream variant for reading from Gstreamer, with additional functionality for the CameraFeed scene, like switching streams, pausing, and taking photos */
 public partial class CameraFeed : GodotCameraStream
 {
     private OptionButton dropdown;
@@ -27,20 +27,25 @@ public partial class CameraFeed : GodotCameraStream
     long lastIndex = -1;
     [Export] bool playing = false;
 
-    /// <summary>
-    /// Function for sending a service to the UDP controller to turn off the camera
-    /// </summary>
-    /// <param name="entry"> The camera entry to toggle</param>
-    /// <param name="state"> Whether to enable or disable the camera</param>
+    /**
+     * Function for sending a service to the UDP controller to turn off the camera
+     * 
+     * @param entry The camera entry to toggle
+     * @param state Whether to enable or disable the camera
+     */
     public void sendCameraToggleMessage(CameraEntry entry, bool state)
     {
-        JObject msg = JObject.Parse(Json.Stringify(set_bool_service.Data));
 
-        msg["service"] = ToggleServiceName(entry);
-        msg["request"]["data"] = state;
+        SetBool msg = new SetBool
+        {
+            service = ToggleServiceName(entry),
+            request = new(){
+                data = state
+            }
+        };
 
         GD.Print($"[{entry.serviceNamespace}] toggle_camera({state}) sent (no wait).");
-        try {UdpController.inst.SendClientReq(msg.ToString());}
+        try {msg.send_request();}
         finally {}
     }
 
@@ -67,17 +72,13 @@ public partial class CameraFeed : GodotCameraStream
             PausePlayButton.Icon = PlayIcon;
         }
     }
-    /// <summary>
-    /// Save the current _image on the attached GodotCameraStream object
-    /// </summary>
+    /** Save the current _image on the attached GodotCameraStream object */
     public void Photo()
     {
         _image.SavePng("/home/ozy/Documents/Programenheimer/Github/rover-godot/ScreenShots/screenshot.png");
         GD.Print("Image Saved !");
     }
-    /// <summary>
-    /// Toggle whether the camera should be paused or playing
-    /// </summary>
+    /** Toggle whether the camera should be paused or playing */
     public void Pause_Play_Fun()
     {
         if(playing)
@@ -94,10 +95,11 @@ public partial class CameraFeed : GodotCameraStream
         PausePlayButton.Icon = PauseIcon;
         changeStream(dropdown.Selected);
     }
-    /// <summary>
-    /// Sets the image to grayscale when the camera is paused, TODO: handle latency
-    /// </summary>
-    /// <param name="delta"></param>
+    /**
+     * Sets the image to grayscale when the camera is paused, TODO: handle latency
+     * 
+     * @param delta
+     */
     public override void _Process(double delta)
     {
         base._Process(delta);
@@ -124,9 +126,7 @@ public partial class CameraFeed : GodotCameraStream
             latencyLabel.Text = $"Latency: {Math.Round((decimal)latencyMs/1000, 1)} s";
         }
     }
-    /// <summary>
-    /// Stop the GStreamer, and tell the CameraCounter that wed have stopped listening
-    /// </summary>
+    /** Stop the GStreamer, and tell the CameraCounter that wed have stopped listening */
     private void pauseStream()
     {
         
@@ -140,9 +140,7 @@ public partial class CameraFeed : GodotCameraStream
         
     }
 
-    /// <summary>
-    /// Stop the previus GStreamer, and tell the CameraCounter that wed have stopped listening, then start the new GSTreamer, and tell the counter we have started listening
-    /// </summary>
+    /** Stop the previus GStreamer, and tell the CameraCounter that wed have stopped listening, then start the new GSTreamer, and tell the counter we have started listening */
     private void changeStream(long index)
     {
         if(!playing) return;

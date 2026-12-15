@@ -2,6 +2,7 @@ import os
 from subprocess import run
 import json
 from pathlib import Path
+from CSharpProcessing import ROS2CSharpMessage, ROS2CSharpService, ROS2CSharpAction
 
 class Processes:
     def __init__(self):
@@ -41,7 +42,9 @@ class Processes:
             'wstring': ''
         }
 
+    
 
+        
 
     def assign_libs_and_count(self):
         for line in self.message_dict:
@@ -97,7 +100,7 @@ class Processes:
 
 
 
-    def parse_message_structure(self, lines, start_idx=0, indent_level=0):
+    def parse_message_structure(self, lines : list[str], start_idx=0, indent_level=0):
         result = {}
         i = start_idx
         
@@ -124,6 +127,7 @@ class Processes:
                 
             data_type = parts[0]
             data_label = parts[1]
+            print(data_label)
             
             if self.is_primitive_type(data_type):
                 result[data_label] = self.get_default_value(data_type)
@@ -138,7 +142,7 @@ class Processes:
         return result, i
 
 
-    def parse_service_structure(self, lines):
+    def parse_service_structure(self, lines : list[str]):
         
         if '---' not in lines:
             return {}, {}
@@ -180,16 +184,28 @@ class Processes:
         return goal_msg, result_msg, feedback_msg
 
 
+    def get_lines(self, ros2_interface_name):
+        """Runs a console command to show the message structure of the given interface_name"""
+        output = run(
+            ["ros2", "interface", "show", ros2_interface_name], 
+                        capture_output=True, text=True, check=True)
+        lines = output.stdout.strip().split("\n")
+        return lines
+    def get_file_path(self, save_dir, ros2_interface_name, file_extension, fileName = ""):
+        write_directory = Path(save_dir) / ros2_interface_name.split("/")[0] / ros2_interface_name.split("/")[1]
+        write_directory.mkdir(parents=True, exist_ok=True)
+
+        if (fileName == ""): fileName = f"{ros2_interface_name.split('/')[2]}"
+
+        path = write_directory / (fileName + file_extension)
+        return path
+
 
 
     def convert_to_json(self,save_dir):
         for msg in self.message_dict:
             if self.message_libs[msg.split("/")[0]]:
-                output = run(["ros2", "interface", "show", msg], 
-                            capture_output=True, text=True, check=True)
-                lines = output.stdout.strip().split("\n")
-                
-                line_data, _ = self.parse_message_structure(lines)
+                line_data, _ = self.parse_message_structure(self.get_lines(srv))
                 
                 ros_json = {
                     "topic": "",
@@ -197,13 +213,9 @@ class Processes:
                     "data": line_data
                 }
 
+                file_path = self.get_file_path(save_dir, msg, ".json")
 
-                write_directory = Path(save_dir) / msg.split("/")[0] / msg.split("/")[1]
-                write_directory.mkdir(parents=True, exist_ok=True)
-
-                file_name = write_directory / f"{msg.split('/')[2]}.json"
-
-                with open(file_name, "w") as json_file:
+                with open(file_path, "w") as json_file:
                     json.dump(ros_json, json_file, indent=4)
                 print(json.dumps(ros_json, indent=4))
 
@@ -212,16 +224,7 @@ class Processes:
             if not self.service_libs[srv.split("/")[0]]:
                 continue
 
-            output = run(
-                ["ros2", "interface", "show", srv],
-                capture_output=True,
-                text=True,
-                check=True
-            )
-
-            lines = output.stdout.strip().split("\n")
-
-            request_data, response_data = self.parse_service_structure(lines)
+            request_data, response_data = self.parse_service_structure(self.get_lines(srv))
 
             ros_json = {
                 "service": "",
@@ -230,16 +233,9 @@ class Processes:
                 "response": response_data
             }
 
-            write_directory = (
-                Path(save_dir) /
-                srv.split("/")[0] /
-                srv.split("/")[1]
-            )
-            write_directory.mkdir(parents=True, exist_ok=True)
+            file_path = self.get_file_path(save_dir, srv, ".json")
 
-            file_name = write_directory / f"{srv.split('/')[2]}.json"
-
-            with open(file_name, "w") as json_file:
+            with open(file_path, "w") as json_file:
                 json.dump(ros_json, json_file, indent=4)
 
             print(json.dumps(ros_json, indent=4))
@@ -248,38 +244,77 @@ class Processes:
             if not self.action_libs[act.split("/")[0]]:
                 continue
 
-            output = run(
-                ["ros2", "interface", "show", act],
-                capture_output=True,
-                text=True,
-                check=True
-            )
-
-            lines = output.stdout.strip().split("\n")
-
-            goal_msg, result_msg, feedback_msg = self.parse_action_structure(lines)
+            goal_msg, result_msg, feedback_msg = self.parse_action_structure(self.get_lines(act))
 
             ros_json = {
                 "action": "",
-                "actionType": srv,
+                "actionType": act,
                 "goal": goal_msg,
                 "result": result_msg,
                 "feedback": feedback_msg
             }
 
-            write_directory = (
-                Path(save_dir) /
-                act.split("/")[0] /
-                act.split("/")[1]
-            )
-            write_directory.mkdir(parents=True, exist_ok=True)
+            file_path = self.get_file_path(save_dir, act, ".json")
 
-            file_name = write_directory / f"{act.split('/')[2]}.json"
-
-            with open(file_name, "w") as json_file:
+            with open(file_path, "w") as json_file:
                 json.dump(ros_json, json_file, indent=4)
 
             print(json.dumps(ros_json, indent=4))
+    
+            
+    def convert_to_csharp(self,save_dir):
+        save_dir = str(Path(save_dir) / "CSharp")
+        for msg in self.message_dict:
+            if self.message_libs[msg.split("/")[0]]:
+                lines = self.get_lines(msg)
+
+                newROS2SharpFile = ROS2CSharpMessage()
+
+                namespace = f"ROS2Messages.{msg.split("/")[0]}.{msg.split("/")[1]}"
+                className = msg.split('/')[2]
+                
+                file_path = self.get_file_path(save_dir, msg, ".cs")
+
+                fileContent = newROS2SharpFile.createMessageFile(lines, className, msg, namespace, newROS2SharpFile.get_leading_comment(lines))
+
+                with open(file_path, "w") as file:
+                    file.write(fileContent)
+
+
+        for srv in self.service_dict:
+            if not self.service_libs[srv.split("/")[0]]:
+                continue
+
+            lines = self.get_lines(srv)
+
+            newROS2SharpFile = ROS2CSharpService()
+
+            namespace = f"ROS2Messages.{srv.split("/")[0]}.{srv.split("/")[1]}"
+            className = srv.split('/')[2]
+            file_path = self.get_file_path(save_dir, srv, ".cs")
+
+            fileContent = newROS2SharpFile.createServiceFile(lines, className, srv, namespace, comment = newROS2SharpFile.get_leading_comment(lines))
+
+            with open(file_path, "w") as file:
+                file.write(fileContent)
+
+        for act in self.action_dict:
+            if not self.action_libs[act.split("/")[0]]:
+                continue
+
+            lines = self.get_lines(act)
+
+            newROS2SharpFile = ROS2CSharpAction()
+
+            namespace = f"ROS2Messages.{act.split("/")[0]}.{act.split("/")[1]}"
+            className = act.split('/')[2]
+            file_path = self.get_file_path(save_dir, act, ".cs")
+            print(file_path)
+
+            fileContent = newROS2SharpFile.createActionFile(lines, className, act, namespace, comment = newROS2SharpFile.get_leading_comment(lines))
+            
+            with open(file_path, "w") as file:
+                file.write(fileContent)
 
 
 

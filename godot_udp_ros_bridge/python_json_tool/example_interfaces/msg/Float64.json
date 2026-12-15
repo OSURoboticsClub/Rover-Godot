@@ -1,7 +1,0 @@
-{
-    "topic": "",
-    "msgType": "example_interfaces/msg/Float64",
-    "data": {
-        "data": 0.0
-    }
-}
